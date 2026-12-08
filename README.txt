@@ -1,0 +1,49 @@
+TOOLNEST V2 — WINDOWS SETUP AND FREE PUBLISHING
+
+FILES
+- index.html: homepage and browser-based tools.
+- about.html, contact.html, privacy.html, terms.html: page drafts. Review and replace all placeholders.
+- site.css: styling for the supporting pages.
+- robots.txt and sitemap.xml: starter search-engine files; update their URL after Cloudflare gives you your actual project address.
+
+PREVIEW ON WINDOWS
+1. Extract this ZIP file.
+2. Open the toolnest-v2 folder.
+3. Double-click index.html.
+4. Test the available tools. PDF tools are not implemented yet.
+
+CREATE A GITHUB ACCOUNT
+1. Go to https://github.com/signup
+2. Sign up with an email address you can access.
+3. Verify your email address and choose GitHub Free.
+4. Use a strong, unique password and enable two-factor authentication.
+
+CREATE THE REPOSITORY
+1. Sign in to GitHub.
+2. Click the + menu (top right), then New repository.
+3. Name it toolnest.
+4. Choose Public and initialize with a README if offered.
+5. Click Create repository.
+6. In the repository, choose Add file > Upload files.
+7. Extract this ZIP on Windows and upload the FILES INSIDE the folder, not the ZIP itself.
+8. Commit changes.
+
+DEPLOY WITH CLOUDFLARE PAGES
+1. Create/sign in at https://dash.cloudflare.com/
+2. Open Workers & Pages and create an application.
+3. Choose Pages / connect to Git, then connect GitHub.
+4. Authorize Cloudflare to access only the toolnest repository if that option is offered.
+5. Select the toolnest repository.
+6. For a plain HTML site, choose no framework. Leave the build command empty. Set the output directory to / or . as the current interface accepts.
+7. Deploy. Cloudflare will provide a project URL ending in pages.dev; toolnest.pages.dev is only available if the project name is available.
+
+BEFORE PUBLIC LAUNCH
+- Replace the contact email placeholder with an address you control.
+- Review privacy and terms pages against actual data practices and local law.
+- Update sitemap.xml and robots.txt with the actual pages.dev URL.
+- Test the site on desktop and mobile.
+- Do not add an ads.txt publisher record until Google supplies your exact record.
+- AdSense approval and earnings are not guaranteed. Build original, useful content and working tools first.
+
+CURRENT TOOL STATUS
+Working starter features include text utilities, age/percentage/discount/BMI calculators, length and temperature converters, JSON formatting, URL encoding/decoding, password generation, QR generation and image resize/compression. QR uses a third-party service. PDF features are not yet implemented.
