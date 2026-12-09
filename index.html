@@ -124,4 +124,120 @@ const requestedTool = new URLSearchParams(window.location.search).get('tool');
 if (requestedTool && tools.some(tool => tool[0] === requestedTool)) {
   openTool(requestedTool);
 }
-</script></body></html>
+</script>
+
+<script>
+  // 
+<script>
+(function () {
+  const shareUrl = window.location.href;
+  const shareTitle = document.title;
+  const encodedUrl = encodeURIComponent(shareUrl);
+  const encodedTitle = encodeURIComponent(shareTitle);
+
+  const style = document.createElement("style");
+  style.textContent = `
+    .social-share {
+      max-width: 1160px;
+      margin: 25px auto;
+      padding: 22px;
+      background: #fff;
+      border: 1px solid #e5eaf2;
+      border-radius: 14px;
+      text-align: center;
+    }
+    .social-share h2 {
+      margin: 0 0 8px;
+      font-size: 22px;
+      color: #14213d;
+    }
+    .social-share p {
+      color: #64748b;
+      font-size: 14px;
+      margin: 0 0 18px;
+    }
+    .share-buttons {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .share-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 16px;
+      border: 0;
+      border-radius: 9px;
+      color: white;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .share-btn:hover { opacity: .85; }
+    .share-facebook { background: #1877F2; }
+    .share-whatsapp { background: #25D366; color: #102b20; }
+    .share-x { background: #000; }
+    .share-linkedin { background: #0A66C2; }
+    .share-copy { background: #475569; }
+    @media(max-width:650px) {
+      .social-share { margin: 20px 12px; }
+      .share-btn { flex: 1 1 120px; }
+    }
+  `;
+  document.head.appendChild(style);
+
+  const section = document.createElement("section");
+  section.className = "social-share";
+  section.innerHTML = `
+    <h2>Share ToolNest</h2>
+    <p>Found ToolNest useful? Share it with your friends and colleagues.</p>
+    <div class="share-buttons">
+      <a class="share-btn share-facebook"
+         href="https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}"
+         target="_blank" rel="noopener noreferrer">f Facebook</a>
+
+      <a class="share-btn share-whatsapp"
+         href="https://api.whatsapp.com/send?text=${encodeURIComponent(shareTitle + " " + shareUrl)}"
+         target="_blank" rel="noopener noreferrer">WhatsApp</a>
+
+      <a class="share-btn share-x"
+         href="https://twitter.com/intent/tweet?url=${encodedUrl}&text=${encodedTitle}"
+         target="_blank" rel="noopener noreferrer">𝕏 Share</a>
+
+      <a class="share-btn share-linkedin"
+         href="https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}"
+         target="_blank" rel="noopener noreferrer">LinkedIn</a>
+
+      <button class="share-btn share-copy" id="toolnestCopyLink" type="button">
+        🔗 Copy Link
+      </button>
+    </div>
+  `;
+
+  const footer = document.querySelector("footer");
+  if (footer) {
+    footer.parentNode.insertBefore(section, footer);
+  } else {
+    document.body.appendChild(section);
+  }
+
+  document.getElementById("toolnestCopyLink").addEventListener("click", async function () {
+    try {
+      await navigator.clipboard.writeText(shareUrl);
+      this.textContent = "✓ Link Copied!";
+    } catch (error) {
+      window.prompt("Copy this link:", shareUrl);
+    }
+  });
+})();
+</script>
+</body>
+</html>
+
+</script>
+
+</body>
+</html>
