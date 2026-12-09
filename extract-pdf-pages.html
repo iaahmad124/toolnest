@@ -1,33 +1,319 @@
+
 <!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Extract Pages from PDF Online | ToolNest</title>
-<meta name="description" content="Save selected pages from a PDF as a new PDF document. Preview and select the pages you need with ToolNest.">
-<meta name="robots" content="index,follow">
+
+<title>Extract PDF Pages Online Free – Save Selected Pages | ToolNest</title>
+<meta name="description" content="Extract selected pages from a PDF online for free with ToolNest. Preview your document, choose individual or non-consecutive pages and download them as a new PDF.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#2563eb">
+
 <link rel="canonical" href="https://toolnest.iatool.workers.dev/extract-pdf-pages.html">
+
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ToolNest">
-<meta property="og:title" content="Extract Pages from PDF Online | ToolNest">
-<meta property="og:description" content="Save selected pages from a PDF as a new PDF document. Preview and select the pages you need with ToolNest.">
+<meta property="og:title" content="Extract PDF Pages Online Free | ToolNest">
+<meta property="og:description" content="Select and extract individual or multiple PDF pages. Preview your pages and save them together as a new PDF document.">
 <meta property="og:url" content="https://toolnest.iatool.workers.dev/extract-pdf-pages.html">
+
 <meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Extract PDF Pages Online Free | ToolNest">
+<meta name="twitter:description" content="Extract selected PDF pages online. Choose the pages you need and download a new PDF with ToolNest.">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "ToolNest Extract PDF Pages",
+  "url": "https://toolnest.iatool.workers.dev/extract-pdf-pages.html",
+  "description": "A free online PDF page extraction tool for selecting individual or multiple pages and saving them as a new PDF document.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "browserRequirements": "Requires a modern web browser with JavaScript enabled."
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://toolnest.iatool.workers.dev/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Extract PDF Pages",
+      "item": "https://toolnest.iatool.workers.dev/extract-pdf-pages.html"
+    }
+  ]
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Can I extract non-consecutive pages from a PDF?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Select any combination of pages in the preview. The extracted pages are placed in their original page order."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Will the extracted PDF pages be saved as one file?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. All selected pages are combined into a single new PDF document."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does extracting pages change my original PDF?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. ToolNest creates a separate output PDF. Your original file remains unchanged."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I extract several pages at once?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. You can select multiple pages using the page previews and extract them together."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my PDF uploaded to ToolNest?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "PDF processing is performed in your browser. Your selected PDF is not uploaded to ToolNest for processing."
+      }
+    }
+  ]
+}
+</script>
+
 <style>
-:root{--blue:#2563eb;--dark:#14213d;--muted:#64748b;--line:#e5eaf2;--bg:#f6f8fc}*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--dark);line-height:1.65}.wrap{max-width:980px;margin:auto;padding:0 22px}header{background:#fff;border-bottom:1px solid var(--line)}.nav{min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{font-size:24px;font-weight:850;text-decoration:none;color:var(--dark);letter-spacing:-1px}.brand span{color:var(--blue)}nav{display:flex;gap:16px;flex-wrap:wrap}nav a, .text-link{color:#1d4ed8;text-decoration:none;font-weight:650}nav a:hover,.text-link:hover{text-decoration:underline}.hero{background:linear-gradient(120deg,#102b63,#2563eb 70%,#4795f5);color:#fff;padding:54px 0}.eyebrow{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#bfdbfe;font-weight:800}.hero h1{font-size:clamp(32px,5vw,48px);line-height:1.12;letter-spacing:-1.5px;margin:12px 0}.hero p{color:#dbeafe;font-size:17px;max-width:760px;margin:0}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}.button{display:inline-block;background:#fff;color:#1d4ed8;padding:12px 18px;border-radius:9px;text-decoration:none;font-weight:750}.button.secondary{background:#dbeafe;color:#14213d}.content{padding:34px 0 58px}.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;margin:0 0 18px}.card h2{margin:0 0 10px;font-size:22px}.card h3{font-size:17px;margin:18px 0 6px}.card p{color:#475569;margin:8px 0}.card ol,.card ul{padding-left:22px;color:#475569}.card li{margin:7px 0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.mini{display:block;background:#f8faff;border:1px solid var(--line);padding:13px;border-radius:10px;text-decoration:none;color:var(--dark);font-weight:700}.mini span{display:block;color:var(--muted);font-size:13px;font-weight:400}.faq{border-top:1px solid var(--line);padding:13px 0}.faq:first-of-type{border-top:0}.faq h3{margin:0 0 5px}.faq p{margin:0}footer{background:#101f3d;color:#cbd5e1;padding:24px 0;font-size:13px}footer a{color:#dbeafe;text-decoration:none}@media(max-width:620px){.nav{padding-top:12px;padding-bottom:12px;align-items:flex-start;flex-direction:column}nav{gap:10px;font-size:13px}.hero{padding:42px 0}.grid{grid-template-columns:1fr}.card{padding:18px}}
+:root{--blue:#2563eb;--dark:#14213d;--muted:#64748b;--line:#e5eaf2;--bg:#f6f8fc}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--dark);line-height:1.65}
+.wrap{max-width:980px;margin:auto;padding:0 22px}
+header{background:#fff;border-bottom:1px solid var(--line)}
+.nav{min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.brand{font-size:24px;font-weight:850;text-decoration:none;color:var(--dark);letter-spacing:-1px}
+.brand span{color:var(--blue)}
+nav{display:flex;gap:16px;flex-wrap:wrap}
+nav a,.text-link{color:#1d4ed8;text-decoration:none;font-weight:650}
+nav a:hover,.text-link:hover{text-decoration:underline}
+.hero{background:linear-gradient(120deg,#102b63,#2563eb 70%,#4795f5);color:#fff;padding:54px 0}
+.eyebrow{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#bfdbfe;font-weight:800}
+.hero h1{font-size:clamp(32px,5vw,48px);line-height:1.12;letter-spacing:-1.5px;margin:12px 0}
+.hero p{color:#dbeafe;font-size:17px;max-width:760px;margin:0}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.button{display:inline-block;background:#fff;color:#1d4ed8;padding:12px 18px;border-radius:9px;text-decoration:none;font-weight:750}
+.button.secondary{background:#dbeafe;color:#14213d}
+.content{padding:34px 0 58px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;margin:0 0 18px}
+.card h2{margin:0 0 10px;font-size:22px}
+.card h3{font-size:17px;margin:18px 0 6px}
+.card p{color:#475569;margin:8px 0}
+.card ol,.card ul{padding-left:22px;color:#475569}
+.card li{margin:7px 0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.mini{display:block;background:#f8faff;border:1px solid var(--line);padding:13px;border-radius:10px;text-decoration:none;color:var(--dark);font-weight:700}
+.mini span{display:block;color:var(--muted);font-size:13px;font-weight:400}
+.faq{border-top:1px solid var(--line);padding:13px 0}
+.faq:first-of-type{border-top:0}
+.faq h3{margin:0 0 5px}
+.faq p{margin:0}
+footer{background:#101f3d;color:#cbd5e1;padding:24px 0;font-size:13px}
+footer a{color:#dbeafe;text-decoration:none}
+@media(max-width:620px){
+.nav{padding-top:12px;padding-bottom:12px;align-items:flex-start;flex-direction:column}
+nav{gap:10px;font-size:13px}
+.hero{padding:42px 0}
+.grid{grid-template-columns:1fr}
+.card{padding:18px}
+}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can I extract non-consecutive pages?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Select any combination of pages in the preview. The extracted pages are placed in their original page order."}}, {"@type": "Question", "name": "Will the extracted pages be one file?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The selected pages are combined into a single new PDF."}}, {"@type": "Question", "name": "Does extraction change my original file?", "acceptedAnswer": {"@type": "Answer", "text": "No. ToolNest creates a separate output PDF."}}]}</script>
 </head>
+
 <body>
-<header><div class="wrap nav"><a class="brand" href="/"><span>Tool</span>Nest</a><nav><a href="/">Home &amp; all tools</a><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/privacy.html">Privacy</a></nav></div></header>
-<section class="hero"><div class="wrap"><div class="eyebrow">ToolNest · Free online PDF tools</div><h1>Extract Selected PDF Pages</h1><p>Create a smaller PDF containing only the pages you need. Select pages from the preview and save them together as a new PDF document.</p><div class="actions"><a class="button" href="https://toolnest.iatool.workers.dev/?tool=extract#tools">Open Extract Selected PDF Pages tool</a><a class="button secondary" href="/#tools">Explore all tools</a></div></div></section>
+
+<header>
+<div class="wrap nav">
+<a class="brand" href="/"><span>Tool</span>Nest</a>
+<nav>
+<a href="/">Home &amp; all tools</a>
+<a href="/about.html">About</a>
+<a href="/contact.html">Contact</a>
+<a href="/privacy.html">Privacy</a>
+</nav>
+</div>
+</header>
+
+<section class="hero">
+<div class="wrap">
+<div class="eyebrow">ToolNest · Free online PDF tools</div>
+<h1>Extract PDF Pages Online for Free</h1>
+<p>Create a new PDF containing only the pages you need. Preview your document, select individual or non-consecutive pages and save them together as a separate PDF file.</p>
+<div class="actions">
+<a class="button" href="https://toolnest.iatool.workers.dev/?tool=extract#tools">Open Extract PDF Pages Tool</a>
+<a class="button secondary" href="/#tools">Explore All Tools</a>
+</div>
+</div>
+</section>
+
 <main class="wrap content">
-<section class="card"><h2>How to use this tool</h2><ol><li>Choose a PDF file.</li><li>Click the page thumbnails to select the pages to keep.</li><li>Use Select all or Clear selection to adjust your choice.</li><li>Select Extract selected pages and download the new PDF.</li></ol><p><strong>Note:</strong> Select at least one page. The extracted pages are combined into one PDF in their original order.</p></section>
-<section class="card"><h2>Features</h2><ul><li>Choose individual pages from a larger PDF.</li><li>Preview pages before extraction.</li><li>Combine the selected pages into one new PDF.</li><li>Keep the original PDF unchanged.</li></ul></section>
-<section class="card"><h2>Frequently asked questions</h2><div class="faq"><h3>Can I extract non-consecutive pages?</h3><p>Yes. Select any combination of pages in the preview. The extracted pages are placed in their original page order.</p></div><div class="faq"><h3>Will the extracted pages be one file?</h3><p>Yes. The selected pages are combined into a single new PDF.</p></div><div class="faq"><h3>Does extraction change my original file?</h3><p>No. ToolNest creates a separate output PDF.</p></div></section>
-<section class="card"><h2>More free PDF tools</h2><div class="grid"><a class="mini" href="/merge-pdf.html">Merge PDF Files Online<span>Combine multiple PDF files into one document with ToolNest. Preview pages, choose which pages to include,…</span></a><a class="mini" href="/split-pdf.html">Split a PDF into Separate Pages<span>Split a PDF into separate page files and download them together in a ZIP archive. Select the pages you ne…</span></a><a class="mini" href="/compress-pdf.html">Compress a PDF Online<span>Try to reduce PDF file size by processing selected pages at adjustable image quality. Learn about image-b…</span></a><a class="mini" href="/rotate-pdf.html">Rotate PDF Pages Online<span>Rotate individual PDF pages or selected pages by 90, 180 or 270 degrees with ToolNest. Preview your pages…</span></a><a class="mini" href="/delete-pdf-pages.html">Delete Pages from a PDF<span>Remove unwanted pages from a PDF using page previews. Mark pages for deletion and download a revised PDF …</span></a><a class="mini" href="/extract-pdf-pages.html">Extract Selected PDF Pages<span>Save selected pages from a PDF as a new PDF document. Preview and select the pages you need with ToolNest…</span></a><a class="mini" href="/images-to-pdf.html">Convert Images to PDF<span>Combine image files into a PDF document in your browser. Select images, preview them and create a downloa…</span></a><a class="mini" href="/pdf-to-images.html">Convert PDF Pages to Images<span>Convert selected PDF pages into PNG images and download them together in a ZIP archive with ToolNest.…</span></a><a class="mini" href="/add-page-numbers.html">Add Page Numbers to a PDF<span>Add labels such as Page 1, Page 2 and Page 3 to selected PDF pages. Choose a starting number and bottom p…</span></a><a class="mini" href="/pdf-to-text.html">Extract Text from a PDF<span>Extract selectable text from selected PDF pages and download it as a text file. Scanned image-only pages …</span></a></div></section>
-<section class="card"><h2>Privacy and file handling</h2><p>ToolNest performs PDF processing in your browser. Your selected PDF is not uploaded to ToolNest for these tools. Processing large or complex documents can use significant memory on your device. Review the generated file before relying on it or sharing it.</p><p>Read our <a class="text-link" href="/privacy.html">Privacy Policy</a> and <a class="text-link" href="/terms.html">Terms of Use</a> for more information.</p></section>
+
+<section class="card">
+<h2>Free Online PDF Page Extractor</h2>
+<p>Need only a few pages from a large PDF document? ToolNest makes it easy to extract the pages you need and save them as a new PDF file.</p>
+<p>Instead of keeping an entire document, you can select specific pages using the page preview. Extract individual pages, several pages or non-consecutive pages and combine your selection into one new PDF.</p>
+<p>This tool is useful for preparing reports, sharing selected sections of documents, organizing business files and creating smaller PDF documents.</p>
+</section>
+
+<section class="card">
+<h2>How to Extract Pages from a PDF</h2>
+<ol>
+<li><strong>Choose a PDF file:</strong> Select the PDF document from your device.</li>
+<li><strong>Preview the pages:</strong> Review the page thumbnails to identify the pages you need.</li>
+<li><strong>Select pages:</strong> Click the thumbnails to select the pages you want to extract.</li>
+<li><strong>Adjust your selection:</strong> Use Select All or Clear Selection to change your choice.</li>
+<li><strong>Extract the pages:</strong> Select the Extract Selected Pages action.</li>
+<li><strong>Download your new PDF:</strong> Save the extracted pages as a separate PDF document.</li>
+</ol>
+<p><strong>Note:</strong> Select at least one page. The extracted pages are combined into one PDF in their original page order.</p>
+</section>
+
+<section class="card">
+<h2>Features of the ToolNest PDF Page Extractor</h2>
+<ul>
+<li><strong>Individual page selection:</strong> Choose only the pages you need from a larger PDF.</li>
+<li><strong>Non-consecutive page extraction:</strong> Select different pages from different parts of the document.</li>
+<li><strong>Page previews:</strong> Review thumbnails before extracting your pages.</li>
+<li><strong>Select all option:</strong> Quickly select all pages when required.</li>
+<li><strong>Clear selection option:</strong> Reset your selection and choose different pages.</li>
+<li><strong>Single output PDF:</strong> Combine all selected pages into one new PDF document.</li>
+<li><strong>Original file protection:</strong> Your original PDF remains unchanged.</li>
+</ul>
+</section>
+
+<section class="card">
+<h2>Why Extract Selected PDF Pages?</h2>
+<p>Extracting PDF pages helps you create smaller, more focused documents without sharing or keeping the entire original file. Common uses include:</p>
+<ul>
+<li>Saving selected chapters from a large PDF document.</li>
+<li>Extracting specific pages from business reports.</li>
+<li>Sharing only the relevant pages with colleagues or clients.</li>
+<li>Preparing selected contract or agreement pages.</li>
+<li>Creating a separate document from useful reference pages.</li>
+<li>Organizing important pages from scanned documents.</li>
+</ul>
+</section>
+
+<section class="card">
+<h2>Frequently Asked Questions</h2>
+
+<div class="faq">
+<h3>Can I extract non-consecutive pages from a PDF?</h3>
+<p>Yes. Select any combination of pages in the preview. The extracted pages are placed in their original page order.</p>
+</div>
+
+<div class="faq">
+<h3>Will the extracted PDF pages be saved as one file?</h3>
+<p>Yes. All selected pages are combined into a single new PDF document.</p>
+</div>
+
+<div class="faq">
+<h3>Does extracting pages change my original PDF?</h3>
+<p>No. ToolNest creates a separate output PDF. Your original file remains unchanged.</p>
+</div>
+
+<div class="faq">
+<h3>Can I extract several pages at once?</h3>
+<p>Yes. You can select multiple pages using the page previews and extract them together.</p>
+</div>
+
+<div class="faq">
+<h3>Is my PDF uploaded to ToolNest?</h3>
+<p>PDF processing is performed in your browser. Your selected PDF is not uploaded to ToolNest for processing.</p>
+</div>
+
+<div class="faq">
+<h3>Can I use the PDF page extractor for free?</h3>
+<p>Yes. ToolNest provides free online PDF page extraction without requiring you to install additional software.</p>
+</div>
+
+</section>
+
+<section class="card">
+<h2>Explore More Free PDF Tools</h2>
+<p>Discover other ToolNest PDF utilities to manage, organize and convert your documents.</p>
+
+<div class="grid">
+
+<a class="mini" href="/merge-pdf.html">Merge PDF Files Online<span>Combine multiple PDF files into one document.</span></a>
+
+<a class="mini" href="/split-pdf.html">Split PDF Files<span>Separate a PDF into individual page files.</span></a>
+
+<a class="mini" href="/compress-pdf.html">Compress PDF Online<span>Try to reduce PDF file size by adjusting image quality.</span></a>
+
+<a class="mini" href="/rotate-pdf.html">Rotate PDF Pages<span>Correct the orientation of individual or selected pages.</span></a>
+
+<a class="mini" href="/delete-pdf-pages.html">Delete PDF Pages<span>Remove unwanted pages from your PDF document.</span></a>
+
+<a class="mini" href="/extract-pdf-pages.html">Extract PDF Pages<span>Save selected pages as a separate PDF document.</span></a>
+
+<a class="mini" href="/images-to-pdf.html">Images to PDF<span>Combine image files into a PDF document.</span></a>
+
+<a class="mini" href="/pdf-to-images.html">PDF to Images<span>Convert PDF pages into downloadable images.</span></a>
+
+<a class="mini" href="/add-page-numbers.html">Add PDF Page Numbers<span>Add page numbers to your PDF document.</span></a>
+
+<a class="mini" href="/pdf-to-text.html">PDF to Text<span>Extract selectable text from PDF pages.</span></a>
+
+</div>
+</section>
+
+<section class="card">
+<h2>Privacy and File Handling</h2>
+<p>ToolNest performs PDF processing in your browser. Your selected PDF is not uploaded to ToolNest for these tools. Processing large or complex documents can use significant memory on your device. Review the generated file before relying on it or sharing it.</p>
+<p>For more information, read our <a class="text-link" href="/privacy.html">Privacy Policy</a> and <a class="text-link" href="/terms.html">Terms of Use</a>.</p>
+</section>
+
 </main>
-<footer><div class="wrap">© <span id="year"></span> ToolNest · <a href="/about.html">About</a> · <a href="/contact.html">Contact</a> · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a></div></footer>
-<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
-</body></html>
+
+<footer>
+<div class="wrap">
+© <span id="year"></span> ToolNest ·
+<a href="/about.html">About</a> ·
+<a href="/contact.html">Contact</a> ·
+<a href="/privacy.html">Privacy</a> ·
+<a href="/terms.html">Terms</a>
+</div>
+</footer>
+
+<script>
+document.getElementById('year').textContent=new Date().getFullYear();
+</script>
+
+</body>
+</html>
