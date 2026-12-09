@@ -20,6 +20,22 @@
 <section class="hero"><div class="wrap"><div class="eyebrow">Free tools for everyday tasks</div><h1>Free Online Tools for PDFs, Images, Text &amp; Calculations</h1><p>Merge and manage PDF files, resize images, count words, convert units and calculate everyday values with simple browser-based tools. No account required.</p><div class="search"><input id="search" type="search" placeholder="Search tools — word counter, QR code, calculator..."><button id="searchBtn">Search</button></div><div class="hint">No account needed · Browser-based tools · Mobile friendly</div></div></section>
 <main class="wrap" id="tools"><div class="heading"><h2>Explore all tools</h2><p>Select a tool to get started.</p></div><div class="filters" id="filters"></div><div class="grid" id="grid"></div>
 <section class="panel" id="panel"><div class="panelhead"><h3 id="panelTitle">Tool</h3><button class="close" id="close">Close ✕</button></div><div class="ui" id="ui"></div></section>
+<section class="pdf-directory" aria-labelledby="pdf-directory-title" style="background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;margin-top:22px">
+<h2 id="pdf-directory-title" style="margin:0 0 10px">Free PDF Tools</h2>
+<p style="color:var(--muted);line-height:1.7;font-size:14px">Choose a dedicated guide for the PDF task you need. Each page explains how the tool works and links directly to the browser-based PDF editor.</p>
+<ul style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:9px 22px;padding-left:20px;line-height:1.7">
+<li><a href="/merge-pdf.html">Merge PDF files</a></li>
+<li><a href="/split-pdf.html">Split PDF pages</a></li>
+<li><a href="/compress-pdf.html">Compress PDF files</a></li>
+<li><a href="/rotate-pdf.html">Rotate PDF pages</a></li>
+<li><a href="/delete-pdf-pages.html">Delete PDF pages</a></li>
+<li><a href="/extract-pdf-pages.html">Extract PDF pages</a></li>
+<li><a href="/images-to-pdf.html">Convert images to PDF</a></li>
+<li><a href="/pdf-to-images.html">Convert PDF to images</a></li>
+<li><a href="/add-page-numbers.html">Add PDF page numbers</a></li>
+<li><a href="/pdf-to-text.html">Extract text from PDF</a></li>
+</ul>
+</section>
 <section class="info" id="guides"><div><b>Fast and simple</b><span>Simple tools with clear results and minimal steps.</span></div><div><b>Privacy-minded</b><span>PDF and image files are processed locally in your browser. QR generation uses an external service.</span></div><div><b>Free to use</b><span>No account or subscription required for this version.</span></div></section>
 <section style="background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;margin-top:22px">
 <h2 style="margin:0 0 10px">Free Online Tools for Everyday Tasks</h2>
@@ -103,4 +119,9 @@ if(id==='qr'){s=$('txt').value.trim();if(!s)throw Error('Enter text or a URL.');
 if(['resize','compress'].includes(id)){const file=$('file').files[0];if(!file)throw Error('Choose an image first.');const im=await loadImg(URL.createObjectURL(file)),w=Math.max(1,Number($('w').value)||im.naturalWidth),h=Math.max(1,Number($('h').value)||Math.round(im.naturalHeight*w/im.naturalWidth)),c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(im,0,0,w,h);const blob=await new Promise(resolve=>c.toBlob(resolve,'image/jpeg',id==='compress'?Math.min(1,Math.max(.1,Number($('quality').value)||.75)):.92));download(blob,'toolnest-image.jpg');return;}
 }catch(e){out.innerHTML=result('Error: '+(e.message||String(e)));}finally{run.disabled=false;run.textContent=original;}};}
 render();
+// Open a tool automatically when a visitor arrives from one of its SEO landing pages.
+const requestedTool = new URLSearchParams(window.location.search).get('tool');
+if (requestedTool && tools.some(tool => tool[0] === requestedTool)) {
+  openTool(requestedTool);
+}
 </script></body></html>
