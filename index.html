@@ -133,35 +133,66 @@ if (requestedTool && tools.some(tool => tool[0] === requestedTool)) {
   const shareTitle = document.title;
 
   const style = document.createElement("style");
+
   style.textContent = `
     .tn-share-widget {
       position: fixed;
-      left: 12px;
+      left: 0;
       top: 50%;
       transform: translateY(-50%);
       z-index: 99999;
       display: flex;
       align-items: center;
-      gap: 9px;
+      gap: 10px;
       font-family: Arial, sans-serif;
     }
 
     .tn-share-toggle {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 13px 9px;
       border: none;
-      border-radius: 0 10px 10px 0;
+      border-radius: 0 12px 12px 0;
       background: #14213d;
-      color: #fff;
-      padding: 15px 11px;
+      color: white;
       cursor: pointer;
-      font-size: 14px;
-      font-weight: 700;
-      writing-mode: vertical-rl;
-      transform: rotate(180deg);
       box-shadow: 0 3px 12px rgba(0,0,0,.2);
+      transition: background .2s;
     }
 
     .tn-share-toggle:hover {
       background: #2563eb;
+    }
+
+    .tn-share-icon {
+      width: 35px;
+      height: 35px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: #2563eb;
+    }
+
+    .tn-share-icon svg {
+      width: 21px;
+      height: 21px;
+      stroke: white;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .tn-share-label {
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
     }
 
     .tn-share-panel {
@@ -171,7 +202,7 @@ if (requestedTool && tools.some(tool => tool[0] === requestedTool)) {
       opacity: 0;
       visibility: hidden;
       transform: translateX(-15px);
-      transition: opacity .25s ease, transform .25s ease, visibility .25s;
+      transition: all .25s ease;
       pointer-events: none;
     }
 
@@ -185,9 +216,9 @@ if (requestedTool && tools.some(tool => tool[0] === requestedTool)) {
     .tn-share-btn {
       display: flex;
       align-items: center;
-      gap: 9px;
+      justify-content: center;
       min-width: 125px;
-      padding: 10px 13px;
+      padding: 11px 14px;
       border: none;
       border-radius: 8px;
       color: white;
@@ -204,24 +235,19 @@ if (requestedTool && tools.some(tool => tool[0] === requestedTool)) {
 
     .tn-facebook { background: #1877F2; }
     .tn-whatsapp { background: #25D366; color: #102b20; }
-    .tn-x { background: #000; }
+    .tn-x { background: #000000; }
     .tn-linkedin { background: #0A66C2; }
     .tn-copy { background: #475569; }
 
     @media (max-width: 600px) {
-      .tn-share-widget {
-        left: 5px;
+      .tn-share-btn {
+        min-width: 110px;
+        padding: 10px;
+        font-size: 12px;
       }
 
       .tn-share-toggle {
-        padding: 13px 9px;
-        font-size: 12px;
-      }
-
-      .tn-share-btn {
-        min-width: 112px;
-        padding: 9px 10px;
-        font-size: 12px;
+        padding: 11px 7px;
       }
     }
   `;
@@ -236,37 +262,54 @@ if (requestedTool && tools.some(tool => tool[0] === requestedTool)) {
             type="button"
             aria-expanded="false"
             aria-label="Open sharing options">
-      ↗ SHARE
+
+      <span class="tn-share-icon">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="18" cy="5" r="3"></circle>
+          <circle cx="6" cy="12" r="3"></circle>
+          <circle cx="18" cy="19" r="3"></circle>
+          <path d="M8.7 10.7l6.6-4.4"></path>
+          <path d="M8.7 13.3l6.6 4.4"></path>
+        </svg>
+      </span>
+
+      <span class="tn-share-label">SHARE</span>
     </button>
 
     <div class="tn-share-panel">
+
       <a class="tn-share-btn tn-facebook"
          href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl)}"
-         target="_blank" rel="noopener noreferrer">
+         target="_blank"
+         rel="noopener noreferrer">
         Facebook
       </a>
 
       <a class="tn-share-btn tn-whatsapp"
          href="https://api.whatsapp.com/send?text=${encodeURIComponent(shareTitle + " " + shareUrl)}"
-         target="_blank" rel="noopener noreferrer">
+         target="_blank"
+         rel="noopener noreferrer">
         WhatsApp
       </a>
 
       <a class="tn-share-btn tn-x"
          href="https://twitter.com/intent/tweet?url=${encodeURIComponent(shareUrl)}&text=${encodeURIComponent(shareTitle)}"
-         target="_blank" rel="noopener noreferrer">
+         target="_blank"
+         rel="noopener noreferrer">
         X Share
       </a>
 
       <a class="tn-share-btn tn-linkedin"
          href="https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(shareUrl)}"
-         target="_blank" rel="noopener noreferrer">
+         target="_blank"
+         rel="noopener noreferrer">
         LinkedIn
       </a>
 
       <button class="tn-share-btn tn-copy" type="button">
         Copy Link
       </button>
+
     </div>
   `;
 
@@ -278,19 +321,17 @@ if (requestedTool && tools.some(tool => tool[0] === requestedTool)) {
   toggle.addEventListener("click", function () {
     const isOpen = widget.classList.toggle("open");
     toggle.setAttribute("aria-expanded", String(isOpen));
-    toggle.setAttribute(
-      "aria-label",
-      isOpen ? "Close sharing options" : "Open sharing options"
-    );
   });
 
   copyButton.addEventListener("click", async function () {
     try {
       await navigator.clipboard.writeText(shareUrl);
       copyButton.textContent = "Link Copied!";
-      setTimeout(() => {
+
+      setTimeout(function () {
         copyButton.textContent = "Copy Link";
       }, 2000);
+
     } catch (error) {
       window.prompt("Copy this link:", shareUrl);
     }
@@ -300,7 +341,6 @@ if (requestedTool && tools.some(tool => tool[0] === requestedTool)) {
     if (!widget.contains(event.target)) {
       widget.classList.remove("open");
       toggle.setAttribute("aria-expanded", "false");
-      toggle.setAttribute("aria-label", "Open sharing options");
     }
   });
 
@@ -308,11 +348,12 @@ if (requestedTool && tools.some(tool => tool[0] === requestedTool)) {
     if (event.key === "Escape") {
       widget.classList.remove("open");
       toggle.setAttribute("aria-expanded", "false");
-      toggle.setAttribute("aria-label", "Open sharing options");
     }
   });
+
 })();
 </script>
+
 </body>
 </html>
 
