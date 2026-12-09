@@ -127,10 +127,8 @@ if (requestedTool && tools.some(tool => tool[0] === requestedTool)) {
 </script>
 
 <script>
-  // 
-<script>
 (function () {
-  const shareUrl = window.location.href;
+  const shareUrl = "https://toolnest.iatool.workers.dev/";
   const shareTitle = document.title;
   const encodedUrl = encodeURIComponent(shareUrl);
   const encodedTitle = encodeURIComponent(shareTitle);
@@ -197,7 +195,7 @@ if (requestedTool && tools.some(tool => tool[0] === requestedTool)) {
     <div class="share-buttons">
       <a class="share-btn share-facebook"
          href="https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}"
-         target="_blank" rel="noopener noreferrer">f Facebook</a>
+         target="_blank" rel="noopener noreferrer">Facebook</a>
 
       <a class="share-btn share-whatsapp"
          href="https://api.whatsapp.com/send?text=${encodeURIComponent(shareTitle + " " + shareUrl)}"
@@ -205,14 +203,14 @@ if (requestedTool && tools.some(tool => tool[0] === requestedTool)) {
 
       <a class="share-btn share-x"
          href="https://twitter.com/intent/tweet?url=${encodedUrl}&text=${encodedTitle}"
-         target="_blank" rel="noopener noreferrer">𝕏 Share</a>
+         target="_blank" rel="noopener noreferrer">X Share</a>
 
       <a class="share-btn share-linkedin"
          href="https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}"
          target="_blank" rel="noopener noreferrer">LinkedIn</a>
 
       <button class="share-btn share-copy" id="toolnestCopyLink" type="button">
-        🔗 Copy Link
+        Copy Link
       </button>
     </div>
   `;
@@ -227,12 +225,17 @@ if (requestedTool && tools.some(tool => tool[0] === requestedTool)) {
   document.getElementById("toolnestCopyLink").addEventListener("click", async function () {
     try {
       await navigator.clipboard.writeText(shareUrl);
-      this.textContent = "✓ Link Copied!";
+      this.textContent = "Link Copied!";
     } catch (error) {
       window.prompt("Copy this link:", shareUrl);
     }
   });
 })();
+</script>
+
+</body>
+</html>
+
 </script>
 </body>
 </html>
