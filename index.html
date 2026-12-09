@@ -126,113 +126,193 @@ if (requestedTool && tools.some(tool => tool[0] === requestedTool)) {
 }
 </script>
 
+
 <script>
 (function () {
   const shareUrl = "https://toolnest.iatool.workers.dev/";
   const shareTitle = document.title;
-  const encodedUrl = encodeURIComponent(shareUrl);
-  const encodedTitle = encodeURIComponent(shareTitle);
 
   const style = document.createElement("style");
   style.textContent = `
-    .social-share {
-      max-width: 1160px;
-      margin: 25px auto;
-      padding: 22px;
-      background: #fff;
-      border: 1px solid #e5eaf2;
-      border-radius: 14px;
-      text-align: center;
-    }
-    .social-share h2 {
-      margin: 0 0 8px;
-      font-size: 22px;
-      color: #14213d;
-    }
-    .social-share p {
-      color: #64748b;
-      font-size: 14px;
-      margin: 0 0 18px;
-    }
-    .share-buttons {
+    .tn-share-widget {
+      position: fixed;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 99999;
       display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-    .share-btn {
-      display: inline-flex;
       align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 11px 16px;
-      border: 0;
-      border-radius: 9px;
-      color: white;
+      gap: 9px;
+      font-family: Arial, sans-serif;
+    }
+
+    .tn-share-toggle {
+      border: none;
+      border-radius: 0 10px 10px 0;
+      background: #14213d;
+      color: #fff;
+      padding: 15px 11px;
+      cursor: pointer;
       font-size: 14px;
       font-weight: 700;
-      text-decoration: none;
-      cursor: pointer;
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      box-shadow: 0 3px 12px rgba(0,0,0,.2);
     }
-    .share-btn:hover { opacity: .85; }
-    .share-facebook { background: #1877F2; }
-    .share-whatsapp { background: #25D366; color: #102b20; }
-    .share-x { background: #000; }
-    .share-linkedin { background: #0A66C2; }
-    .share-copy { background: #475569; }
-    @media(max-width:650px) {
-      .social-share { margin: 20px 12px; }
-      .share-btn { flex: 1 1 120px; }
+
+    .tn-share-toggle:hover {
+      background: #2563eb;
+    }
+
+    .tn-share-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateX(-15px);
+      transition: opacity .25s ease, transform .25s ease, visibility .25s;
+      pointer-events: none;
+    }
+
+    .tn-share-widget.open .tn-share-panel {
+      opacity: 1;
+      visibility: visible;
+      transform: translateX(0);
+      pointer-events: auto;
+    }
+
+    .tn-share-btn {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 125px;
+      padding: 10px 13px;
+      border: none;
+      border-radius: 8px;
+      color: white;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(0,0,0,.15);
+    }
+
+    .tn-share-btn:hover {
+      opacity: .85;
+    }
+
+    .tn-facebook { background: #1877F2; }
+    .tn-whatsapp { background: #25D366; color: #102b20; }
+    .tn-x { background: #000; }
+    .tn-linkedin { background: #0A66C2; }
+    .tn-copy { background: #475569; }
+
+    @media (max-width: 600px) {
+      .tn-share-widget {
+        left: 5px;
+      }
+
+      .tn-share-toggle {
+        padding: 13px 9px;
+        font-size: 12px;
+      }
+
+      .tn-share-btn {
+        min-width: 112px;
+        padding: 9px 10px;
+        font-size: 12px;
+      }
     }
   `;
+
   document.head.appendChild(style);
 
-  const section = document.createElement("section");
-  section.className = "social-share";
-  section.innerHTML = `
-    <h2>Share ToolNest</h2>
-    <p>Found ToolNest useful? Share it with your friends and colleagues.</p>
-    <div class="share-buttons">
-      <a class="share-btn share-facebook"
-         href="https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}"
-         target="_blank" rel="noopener noreferrer">Facebook</a>
+  const widget = document.createElement("div");
+  widget.className = "tn-share-widget";
 
-      <a class="share-btn share-whatsapp"
+  widget.innerHTML = `
+    <button class="tn-share-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-label="Open sharing options">
+      ↗ SHARE
+    </button>
+
+    <div class="tn-share-panel">
+      <a class="tn-share-btn tn-facebook"
+         href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl)}"
+         target="_blank" rel="noopener noreferrer">
+        Facebook
+      </a>
+
+      <a class="tn-share-btn tn-whatsapp"
          href="https://api.whatsapp.com/send?text=${encodeURIComponent(shareTitle + " " + shareUrl)}"
-         target="_blank" rel="noopener noreferrer">WhatsApp</a>
+         target="_blank" rel="noopener noreferrer">
+        WhatsApp
+      </a>
 
-      <a class="share-btn share-x"
-         href="https://twitter.com/intent/tweet?url=${encodedUrl}&text=${encodedTitle}"
-         target="_blank" rel="noopener noreferrer">X Share</a>
+      <a class="tn-share-btn tn-x"
+         href="https://twitter.com/intent/tweet?url=${encodeURIComponent(shareUrl)}&text=${encodeURIComponent(shareTitle)}"
+         target="_blank" rel="noopener noreferrer">
+        X Share
+      </a>
 
-      <a class="share-btn share-linkedin"
-         href="https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}"
-         target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a class="tn-share-btn tn-linkedin"
+         href="https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(shareUrl)}"
+         target="_blank" rel="noopener noreferrer">
+        LinkedIn
+      </a>
 
-      <button class="share-btn share-copy" id="toolnestCopyLink" type="button">
+      <button class="tn-share-btn tn-copy" type="button">
         Copy Link
       </button>
     </div>
   `;
 
-  const footer = document.querySelector("footer");
-  if (footer) {
-    footer.parentNode.insertBefore(section, footer);
-  } else {
-    document.body.appendChild(section);
-  }
+  document.body.appendChild(widget);
 
-  document.getElementById("toolnestCopyLink").addEventListener("click", async function () {
+  const toggle = widget.querySelector(".tn-share-toggle");
+  const copyButton = widget.querySelector(".tn-copy");
+
+  toggle.addEventListener("click", function () {
+    const isOpen = widget.classList.toggle("open");
+    toggle.setAttribute("aria-expanded", String(isOpen));
+    toggle.setAttribute(
+      "aria-label",
+      isOpen ? "Close sharing options" : "Open sharing options"
+    );
+  });
+
+  copyButton.addEventListener("click", async function () {
     try {
       await navigator.clipboard.writeText(shareUrl);
-      this.textContent = "Link Copied!";
+      copyButton.textContent = "Link Copied!";
+      setTimeout(() => {
+        copyButton.textContent = "Copy Link";
+      }, 2000);
     } catch (error) {
       window.prompt("Copy this link:", shareUrl);
     }
   });
+
+  document.addEventListener("click", function (event) {
+    if (!widget.contains(event.target)) {
+      widget.classList.remove("open");
+      toggle.setAttribute("aria-expanded", "false");
+      toggle.setAttribute("aria-label", "Open sharing options");
+    }
+  });
+
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape") {
+      widget.classList.remove("open");
+      toggle.setAttribute("aria-expanded", "false");
+      toggle.setAttribute("aria-label", "Open sharing options");
+    }
+  });
 })();
 </script>
-
 </body>
 </html>
 
