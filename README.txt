@@ -1,37 +1,49 @@
-IMTLOVEPDF — WEBSITE FILES AND FREE PUBLISHING
+IMTLOVEPDF WEBSITE — WINDOWS SETUP AND FREE PUBLISHING
 
-PROJECT FILES
-- index.html: homepage and all interactive browser-based tools, including the six Office/PDF converters.
-- about.html, contact.html, privacy.html, terms.html: supporting website pages.
-- The dedicated PDF pages (merge-pdf.html, split-pdf.html, compress-pdf.html, rotate-pdf.html, delete-pdf-pages.html, extract-pdf-pages.html, images-to-pdf.html, pdf-to-images.html, add-page-numbers.html, pdf-to-text.html) provide information and entry points for PDF tools.
-- pdf-tools.js: shared code for the dedicated PDF pages.
-- site.css and favicon.svg: shared styling and website icon.
-- robots.txt and sitemap.xml: search-engine files configured for https://ilovepdf.com.co/.
+FILES
+- index.html: homepage and browser-based tools.
+- about.html, contact.html, privacy.html, terms.html: page drafts. Review and replace all placeholders.
+- site.css: styling for the supporting pages.
+- robots.txt and sitemap.xml: starter search-engine files; update their URL after Cloudflare gives you your actual project address.
 
-HOW TO PREVIEW
-1. Extract the ZIP.
-2. Open index.html in a modern browser.
-3. Test each tool with sample files before publishing.
+PREVIEW ON WINDOWS
+1. Extract this ZIP file.
+2. Open the imtlovepdf-v2 folder.
+3. Double-click index.html.
+4. Test the available tools. PDF tools are not implemented yet.
 
-HOW TO UPDATE THE GITHUB WEBSITE
-1. Open your GitHub repository.
-2. Upload the files and folders from inside this ZIP, keeping the same file names and folder structure.
-3. Replace the existing files when GitHub asks.
-4. Commit the changes.
-5. Wait for Cloudflare Pages/Workers to finish deploying, then open your website and test it.
+CREATE A GITHUB ACCOUNT
+1. Go to https://github.com/signup
+2. Sign up with an email address you can access.
+3. Verify your email address and choose GitHub Free.
+4. Use a strong, unique password and enable two-factor authentication.
 
-IMPORTANT CONVERSION NOTES
-- Word to PDF supports .docx and recreates document content as a PDF. Complex layouts and some embedded objects may change.
-- PDF to Word creates an editable DOCX from selectable text; it does not preserve the original page design or images. Scanned PDFs need OCR, which is not included.
-- Excel to PDF exports worksheet cell values with basic formatting; advanced Excel formatting and charts may change.
-- PDF to Excel uses text positions to estimate rows and columns. It works best on simple, selectable-text tables; scanned PDFs need OCR.
-- PowerPoint to PDF extracts slide text into a simplified PDF presentation. It does not preserve the original theme, images, animations, charts or exact layout.
-- PDF to PowerPoint creates one slide image per PDF page. The appearance is retained, but individual slide elements are not editable.
-- Conversion happens locally in the browser. Large files may require substantial device memory. The page loads conversion libraries from third-party CDNs.
+CREATE THE REPOSITORY
+1. Sign in to GitHub.
+2. Click the + menu (top right), then New repository.
+3. Name it imtlovepdf.
+4. Choose Public and initialize with a README if offered.
+5. Click Create repository.
+6. In the repository, choose Add file > Upload files.
+7. Extract this ZIP on Windows and upload the FILES INSIDE the folder, not the ZIP itself.
+8. Commit changes.
+
+DEPLOY WITH CLOUDFLARE PAGES
+1. Create/sign in at https://dash.cloudflare.com/
+2. Open Workers & Pages and create an application.
+3. Choose Pages / connect to Git, then connect GitHub.
+4. Authorize Cloudflare to access only the imtlovepdf repository if that option is offered.
+5. Select the imtlovepdf repository.
+6. For a plain HTML site, choose no framework. Leave the build command empty. Set the output directory to / or . as the current interface accepts.
+7. Deploy. Cloudflare will provide a project URL ending in pages.dev; imtlovepdf.pages.dev is only available if the project name is available.
 
 BEFORE PUBLIC LAUNCH
-- Confirm the domain is connected to your hosting project and that HTTPS works.
-- Confirm the contact email shown on the Contact page is the address you want visitors to use.
-- Review the Privacy Policy and Terms against the features actually enabled.
-- Test the website on desktop and mobile.
-- AdSense approval and earnings are not guaranteed. Build original, useful content and test every tool first.
+- Replace the contact email placeholder with an address you control.
+- Review privacy and terms pages against actual data practices and local law.
+- Update sitemap.xml and robots.txt with the actual pages.dev URL.
+- Test the site on desktop and mobile.
+- Do not add an ads.txt publisher record until Google supplies your exact record.
+- AdSense approval and earnings are not guaranteed. Build original, useful content and working tools first.
+
+CURRENT TOOL STATUS
+Working starter features include text utilities, age/percentage/discount/BMI calculators, length and temperature converters, JSON formatting, URL encoding/decoding, password generation, QR generation and image resize/compression. QR uses a third-party service. PDF features are not yet implemented.
