@@ -116,7 +116,16 @@ const officeToolIds=['wordtopdf','pdftoword','exceltopdf','pdftoexcel','powerpoi
 function officeDownload(blob,name){download(blob,name);}
 function safeName(file,suffix){const stem=(file?.name||'document').replace(/\.[^.]+$/,'').replace(/[^a-z0-9_-]+/gi,'-').replace(/^-+|-+$/g,'').slice(0,80)||'document';return stem+'-'+suffix;}
 function officePdfOptions(){return {margin:10,filename:'imtlovepdf-converted.pdf',image:{type:'jpeg',quality:.95},html2canvas:{scale:1.5,useCORS:true,logging:false},jsPDF:{unit:'mm',format:'a4',orientation:'portrait'}};}
-function makeOfficeStage(html,wide=false){const stage=document.createElement('div');stage.style.cssText='position:fixed;left:-10000px;top:0;width:'+(wide?'1100px':'760px')+';padding:24px;background:#fff;color:#111;font-family:Arial,sans-serif;z-index:-1;';stage.innerHTML=html;document.body.appendChild(stage);return stage;}
+function makeOfficeStage(html,wide=false){
+ const stage=document.createElement('div');
+ stage.style.cssText='position:absolute;left:0;top:0;width:'+(wide?'1100px':'760px')+';min-height:1px;box-sizing:border-box;padding:24px;background:#fff;color:#111;font-family:Arial,sans-serif;z-index:-1;pointer-events:none;';
+ stage.innerHTML=html;
+ document.body.appendChild(stage);
+ return stage;
+}
+function officeRenderOptions(stage){
+ return {scale:1.5,useCORS:true,logging:false,backgroundColor:'#ffffff',scrollX:0,scrollY:0,windowWidth:Math.max(document.documentElement.clientWidth,stage.scrollWidth),windowHeight:Math.max(document.documentElement.clientHeight,stage.scrollHeight)};
+}
 async function pdfTextPages(file){if(!window.pdfjsLib)throw Error('PDF reader library did not load. Refresh and try again.');pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';const pdf=await pdfjsLib.getDocument({data:new Uint8Array(await file.arrayBuffer())}).promise;const pages=[];for(let n=1;n<=pdf.numPages;n++){const page=await pdf.getPage(n),content=await page.getTextContent();pages.push({page,items:content.items});}return pages;}
 async function doOffice(id){
  const out=$('out');out.innerHTML='';const file=$('officeFile')?.files?.[0];if(!file)throw Error('Choose a file first.');
@@ -124,8 +133,9 @@ async function doOffice(id){
  if(id==='wordtopdf'){
   if(!/\.docx$/i.test(file.name))throw Error('Please choose a .docx Word file.');if(!window.mammoth)throw Error('Word reader library did not load.');
   const data=await file.arrayBuffer(),converted=await mammoth.convertToHtml({arrayBuffer:data});
+  if(!converted.value||!converted.value.replace(/<[^>]*>/g,'').replace(/&nbsp;|\s/g,'').trim())throw Error('No readable document content was found in this Word file.');
   const stage=makeOfficeStage('<style>body{font-family:Arial,sans-serif;line-height:1.5;color:#222}h1,h2,h3{color:#172554}table{border-collapse:collapse;width:100%}td,th{border:1px solid #bbb;padding:6px}img{max-width:100%;height:auto}p{margin:0 0 10px}</style>'+converted.value);
-  try{const blob=await html2pdf().set({...officePdfOptions(),filename:'imtlovepdf-word-to-pdf.pdf'}).from(stage).outputPdf('blob');officeDownload(blob,'imtlovepdf-word-to-pdf.pdf');if(converted.messages?.length)out.innerHTML=result('Converted with '+converted.messages.length+' formatting note(s). Review the PDF before using it.');}
+  try{const blob=await html2pdf().set({...officePdfOptions(),html2canvas:officeRenderOptions(stage),filename:'imtlovepdf-word-to-pdf.pdf'}).from(stage).outputPdf('blob');officeDownload(blob,'imtlovepdf-word-to-pdf.pdf');if(converted.messages?.length)out.innerHTML=result('Converted with '+converted.messages.length+' formatting note(s). Review the PDF before using it.');}
   finally{stage.remove();}return;
  }
  if(id==='pdftoword'){
@@ -173,8 +183,8 @@ async function doOffice(id){
  }
  if(id==='exceltopdf'){
   if(!window.XLSX)throw Error('Excel reader library did not load.');const wb=XLSX.read(await file.arrayBuffer(),{type:'array'});const parts=[];
-  for(const name of wb.SheetNames){const rows=XLSX.utils.sheet_to_json(wb.Sheets[name],{header:1,raw:false,defval:''});if(!rows.length)continue;let table='<h2 style="font-size:18px;margin:0 0 12px">'+safe(name)+'</h2><table style="border-collapse:collapse;width:100%;font-size:10px;table-layout:auto"><tbody>';for(let r=0;r<rows.length;r++){table+='<tr>'+rows[r].map(v=>'<td style="border:1px solid #aab4c3;padding:5px;vertical-align:top;overflow-wrap:anywhere">'+safe(v==null?'':v)+'</td>').join('')+'</tr>';}table+='</tbody></table>';parts.push(table);}
-  if(!parts.length)throw Error('No worksheet data was found.');const stage=makeOfficeStage(parts.join('<div style="page-break-before:always"></div>'),true);try{const blob=await html2pdf().set({...officePdfOptions(),filename:'imtlovepdf-excel-to-pdf.pdf',jsPDF:{unit:'mm',format:'a4',orientation:'landscape'}}).from(stage).outputPdf('blob');officeDownload(blob,'imtlovepdf-excel-to-pdf.pdf');}finally{stage.remove();}return;
+  for(const name of wb.SheetNames){const rows=XLSX.utils.sheet_to_json(wb.Sheets[name],{header:1,raw:false,defval:''});if(!rows.length||!rows.some(row=>row.some(cell=>String(cell??'').trim()!=='')))continue;let table='<h2 style="font-size:18px;margin:0 0 12px">'+safe(name)+'</h2><table style="border-collapse:collapse;width:100%;font-size:10px;table-layout:auto"><tbody>';for(let r=0;r<rows.length;r++){table+='<tr>'+rows[r].map(v=>'<td style="border:1px solid #aab4c3;padding:5px;vertical-align:top;overflow-wrap:anywhere">'+safe(v==null?'':v)+'</td>').join('')+'</tr>';}table+='</tbody></table>';parts.push(table);}
+  if(!parts.length)throw Error('No worksheet data was found.');const stage=makeOfficeStage(parts.join('<div style="page-break-before:always"></div>'),true);try{const blob=await html2pdf().set({...officePdfOptions(),html2canvas:officeRenderOptions(stage),filename:'imtlovepdf-excel-to-pdf.pdf',jsPDF:{unit:'mm',format:'a4',orientation:'landscape'}}).from(stage).outputPdf('blob');officeDownload(blob,'imtlovepdf-excel-to-pdf.pdf');}finally{stage.remove();}return;
  }
  if(id==='pdftoexcel'){
   if(!window.XLSX)throw Error('Excel writer library did not load.');const pages=await pdfTextPages(file),rows=[];
