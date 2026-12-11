@@ -10,7 +10,7 @@ PREVIEW ON WINDOWS
 1. Extract this ZIP file.
 2. Open the imtlovepdf-v2 folder.
 3. Double-click index.html.
-4. Test the available tools. PDF tools are not implemented yet.
+4. Test the available tools. PDF tools are included. Test each converter with sample files in a modern browser; Word/Excel-to-PDF uses browser-side document rendering and may not reproduce every advanced Office feature.
 
 CREATE A GITHUB ACCOUNT
 1. Go to https://github.com/signup
@@ -46,4 +46,4 @@ BEFORE PUBLIC LAUNCH
 - AdSense approval and earnings are not guaranteed. Build original, useful content and working tools first.
 
 CURRENT TOOL STATUS
-Working starter features include text utilities, age/percentage/discount/BMI calculators, length and temperature converters, JSON formatting, URL encoding/decoding, password generation, QR generation and image resize/compression. QR uses a third-party service. PDF features are not yet implemented.
+The site includes text utilities, calculators, converters, developer tools, image tools and browser-based PDF tools. PDF conversion depends on the required CDN libraries loading in the browser. Test Word to PDF and Excel to PDF with sample DOCX/XLSX files after deployment. QR generation uses a third-party service.
