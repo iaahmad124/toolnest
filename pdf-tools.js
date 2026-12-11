@@ -1,4 +1,4 @@
-/* ToolNest PDF Studio
+/* IMTLOVEPDF PDF Studio
    All processing happens in the visitor's browser.
    Requires PDF-Lib (already used by your existing Merge PDF tool).
 */
@@ -129,62 +129,62 @@
 
   const style = document.createElement("style");
   style.textContent = `
-    #toolnest-pdf-studio {
+    #imtlovepdf-pdf-studio {
       max-width: 1180px;
       margin: 55px auto;
       padding: 0 20px;
       color: inherit;
       font-family: inherit;
     }
-    #toolnest-pdf-studio .pdf-heading {
+    #imtlovepdf-pdf-studio .pdf-heading {
       text-align: center;
       margin-bottom: 28px;
     }
-    #toolnest-pdf-studio .pdf-heading h2 {
+    #imtlovepdf-pdf-studio .pdf-heading h2 {
       margin: 0 0 9px;
       font-size: clamp(25px, 4vw, 34px);
       font-weight: 800;
     }
-    #toolnest-pdf-studio .pdf-heading p {
+    #imtlovepdf-pdf-studio .pdf-heading p {
       margin: 0;
       opacity: .72;
       line-height: 1.6;
     }
-    #toolnest-pdf-studio .pdf-grid {
+    #imtlovepdf-pdf-studio .pdf-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 18px;
     }
-    #toolnest-pdf-studio .pdf-card {
+    #imtlovepdf-pdf-studio .pdf-card {
       border: 1px solid rgba(128,128,128,.24);
       border-radius: 16px;
       padding: 20px;
       background: var(--card-bg, rgba(128,128,128,.045));
       min-width: 0;
     }
-    #toolnest-pdf-studio .pdf-card-icon {
+    #imtlovepdf-pdf-studio .pdf-card-icon {
       font-size: 27px;
       margin-bottom: 10px;
     }
-    #toolnest-pdf-studio .pdf-card h3 {
+    #imtlovepdf-pdf-studio .pdf-card h3 {
       margin: 0 0 8px;
       font-size: 18px;
     }
-    #toolnest-pdf-studio .pdf-card p {
+    #imtlovepdf-pdf-studio .pdf-card p {
       min-height: 44px;
       margin: 0 0 15px;
       font-size: 13px;
       line-height: 1.55;
       opacity: .72;
     }
-    #toolnest-pdf-studio label {
+    #imtlovepdf-pdf-studio label {
       display: block;
       margin: 12px 0 6px;
       font-size: 12px;
       font-weight: 700;
     }
-    #toolnest-pdf-studio input,
-    #toolnest-pdf-studio select {
+    #imtlovepdf-pdf-studio input,
+    #imtlovepdf-pdf-studio select {
       display: block;
       box-sizing: border-box;
       width: 100%;
@@ -197,11 +197,11 @@
       font: inherit;
       font-size: 13px;
     }
-    #toolnest-pdf-studio input[type=file] {
+    #imtlovepdf-pdf-studio input[type=file] {
       padding: 8px;
       font-size: 12px;
     }
-    #toolnest-pdf-studio button {
+    #imtlovepdf-pdf-studio button {
       width: 100%;
       min-height: 43px;
       margin-top: 15px;
@@ -215,18 +215,18 @@
       font-weight: 750;
       cursor: pointer;
     }
-    #toolnest-pdf-studio button:disabled {
+    #imtlovepdf-pdf-studio button:disabled {
       opacity: .55;
       cursor: wait;
     }
-    #toolnest-pdf-studio .pdf-status {
+    #imtlovepdf-pdf-studio .pdf-status {
       min-height: 18px;
       margin-top: 10px;
       font-size: 12px;
       line-height: 1.5;
       overflow-wrap: anywhere;
     }
-    #toolnest-pdf-studio .pdf-note {
+    #imtlovepdf-pdf-studio .pdf-note {
       margin-top: 22px;
       padding: 14px 16px;
       border-radius: 10px;
@@ -236,19 +236,19 @@
       opacity: .85;
     }
     @media (max-width: 850px) {
-      #toolnest-pdf-studio .pdf-grid {
+      #imtlovepdf-pdf-studio .pdf-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
     }
     @media (max-width: 560px) {
-      #toolnest-pdf-studio {
+      #imtlovepdf-pdf-studio {
         margin: 38px auto;
         padding: 0 14px;
       }
-      #toolnest-pdf-studio .pdf-grid {
+      #imtlovepdf-pdf-studio .pdf-grid {
         grid-template-columns: 1fr;
       }
-      #toolnest-pdf-studio .pdf-card p {
+      #imtlovepdf-pdf-studio .pdf-card p {
         min-height: 0;
       }
     }
@@ -416,7 +416,7 @@
         });
       }
 
-      downloadBytes(await pdf.save(), "toolnest-images-to-pdf.pdf");
+      downloadBytes(await pdf.save(), "imtlovepdf-images-to-pdf.pdf");
       return `${files.length} image(s) added to the PDF.`;
     }
 
@@ -600,10 +600,10 @@
   }
 
   function createStudio() {
-    if (document.getElementById("toolnest-pdf-studio")) return;
+    if (document.getElementById("imtlovepdf-pdf-studio")) return;
 
     const section = document.createElement("section");
-    section.id = "toolnest-pdf-studio";
+    section.id = "imtlovepdf-pdf-studio";
 
     section.innerHTML = `
       <div class="pdf-heading">
@@ -633,7 +633,7 @@
       </div>
       <div class="pdf-note">
         <strong>Privacy:</strong> Your selected documents are processed locally in your browser.
-        ToolNest does not upload your PDF files to its server. Some features load PDF libraries
+        IMTLOVEPDF does not upload your PDF files to its server. Some features load PDF libraries
         from a content delivery network. Compressing and password-protecting PDFs converts
         pages into images, which can remove selectable text, links and other interactive content.
       </div>
@@ -665,7 +665,7 @@
         const message = await runTool(id, card);
         status.textContent = message;
       } catch (error) {
-        console.error("ToolNest PDF Studio:", error);
+        console.error("IMTLOVEPDF PDF Studio:", error);
         status.textContent = error && error.message
           ? error.message
           : "Something went wrong. Please try again.";
