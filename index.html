@@ -77,7 +77,7 @@ case'resize':case'compress':return field('Choose image','file','file')+`<div cla
 case'pdf':return `<label>Select two or more PDF files</label><input id="pdfFiles" type="file" accept="application/pdf,.pdf" multiple><div id="mergePreview" class="pdf-preview"><div class="preview-empty">Choose PDF files to preview their pages here. Click thumbnails to include or exclude pages from the merged PDF.</div></div>${pdfNote()}${btn('Merge selected pages')}<div id="out"></div>`;
 case'split':case'pdfcompress':case'rotate':case'deletepages':case'extract':case'pdftoimages':case'pagenumbers':case'pdftext':return field('Choose PDF file','pdfFile','file')+`<div id="singlePreview" class="pdf-preview"><div class="preview-empty">Choose a PDF to display clickable page previews. Pages are selected by default.</div></div>`+(id==='rotate'?`<label>Batch rotation (for selected pages)</label><select id="degrees"><option value="90">90° clockwise</option><option value="180">180°</option><option value="270">270° clockwise</option></select><p class="note">Use the ↻ Rotate button on an individual thumbnail to rotate only that page. Use the batch setting when you want to rotate all selected pages.</p>`:'')+(id==='pdfcompress'?`<label>Image quality</label><select id="quality"><option value="0.45">Smaller file</option><option value="0.65" selected>Balanced</option><option value="0.82">Higher quality</option></select><p class="note">Selected pages are rasterized to reduce size. This can remove selectable text, links, forms and vector sharpness, and may not always make a file smaller.</p>`:'')+(id==='pagenumbers'?`<label>Starting page label number</label><input id="startNum" type="number" value="1" min="1"><label>Position</label><select id="position"><option value="center">Bottom centre</option><option value="left">Bottom left</option><option value="right">Bottom right</option></select><p class="note">Labels will appear as “Page 1”, “Page 2”, and so on.</p>`:'')+pdfNote()+btn(({split:'Split selected pages into ZIP',pdfcompress:'Compress selected pages',rotate:'Rotate selected pages',deletepages:'Delete selected pages',extract:'Extract selected pages',pdftoimages:'Convert selected pages to PNG',pagenumbers:'Add Page labels',pdftext:'Extract text from selected pages'})[id])+'<div id="out"></div><div id="progress" class="progress" style="display:none"><span id="progressBar"></span></div>';
 case'wordtopdf':return `<label>Choose Word document (.docx)</label><input id="officeFile" type="file" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document"><div id="officePreview" class="pdf-preview"><div class="preview-empty">Choose a Word document to preview its PDF pages here.</div></div><p class="note">Creates a normal text-based PDF with selectable text (not a scanned image). The original Word page dimensions and margins are used where available. Text, paragraphs and basic tables are retained; complex floating objects and some advanced formatting may differ.</p>${btn('Convert Word to PDF')}<div id="out"></div>`;
-case'pdftoword':return `<label>Choose PDF file</label><input id="officeFile" type="file" accept=".pdf,application/pdf"><div id="officePdfPreview" class="pdf-preview"><div class="preview-empty">Choose a PDF to see page thumbnails. Select the pages you want to convert.</div></div><p class="note">Creates two Word files: a layout-preserved copy with each PDF page kept as a high-resolution image, and a second editable-text version reconstructed from text positions. The image-based version preserves appearance best but its page content is not individually editable. The editable version may need manual formatting. Scanned PDFs need OCR for editable text.</p>${btn('Create both Word versions')}<div id="out"></div>`;
+case'pdftoword':return `<label>Choose PDF file</label><input id="officeFile" type="file" accept=".pdf,application/pdf"><div id="officePdfPreview" class="pdf-preview"><div class="preview-empty">Choose a PDF to see page thumbnails. Select the pages you want to convert.</div></div><p class="note">Creates one editable Word document and rebuilds text placement, font sizing and page dimensions from the PDF. The layout is reconstructed as closely as possible while keeping text editable. Scanned PDFs require OCR and are not supported yet.</p>${btn('Convert PDF to editable Word')}<div id="out"></div>`;
 case'exceltopdf':return `<label>Choose Excel file (.xlsx, .xls or .csv)</label><input id="officeFile" type="file" accept=".xlsx,.xls,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel,text/csv"><div id="officePreview" class="pdf-preview"><div class="preview-empty">Choose an Excel workbook to preview its PDF pages here.</div></div><p class="note">Creates a normal text-based PDF with selectable worksheet text and table lines (not a scanned image). Excel print page size and orientation are used when stored in the workbook; otherwise A4 is used. Charts and advanced print layouts may differ.</p>${btn('Convert Excel to PDF')}<div id="out"></div>`;
 case'pdftoexcel':return `<label>Choose PDF file</label><input id="officeFile" type="file" accept=".pdf,application/pdf"><div id="officePdfPreview" class="pdf-preview"><div class="preview-empty">Choose a PDF to see page thumbnails. Select the pages you want to convert.</div></div><p class="note">Attempts to arrange selectable PDF text into spreadsheet rows and columns using text positions. This works best with simple tables; scanned PDFs need OCR and are not supported.</p>${btn('Convert PDF to Excel')}<div id="out"></div>`;
 case'powerpointtopdf':return `<label>Choose PowerPoint file (.pptx)</label><input id="officeFile" type="file" accept=".pptx,application/vnd.openxmlformats-officedocument.presentationml.presentation"><p class="note">Extracts slide text and creates a clean PDF slide deck. The original theme, images, animations, charts and exact layout are not preserved in this basic browser converter.</p>${btn('Convert PowerPoint to PDF')}<div id="out"></div>`;
@@ -180,45 +180,81 @@ async function doOffice(id){
  }
  if(id==='pdftoword'){
   if(!/\.pdf$/i.test(file.name))throw Error('Please choose a PDF file.');
-  const pages=await pdfTextPages(file);const {Document,Paragraph,TextRun,ImageRun,Packer,HeadingLevel}=window.docx||{};
-  if(!Document||!Packer||!ImageRun)throw Error('Word document library did not load.');
+  const pages=await pdfTextPages(file);
+  const {Document,Paragraph,TextRun,Packer}=window.docx||{};
+  if(!Document||!Paragraph||!TextRun||!Packer)throw Error('Word document library did not load.');
   const chosen=window.pdfSelectedPages&&window.pdfSelectedPages.size?[...window.pdfSelectedPages].sort((a,b)=>a-b):pages.map((_,i)=>i+1);
-  const imageSections=[],editableSections=[];
-  const toBytes=dataUrl=>{const raw=atob(dataUrl.split(',')[1]);const bytes=new Uint8Array(raw.length);for(let i=0;i<raw.length;i++)bytes[i]=raw.charCodeAt(i);return bytes;};
+  const sections=[];
+  let foundAnyText=false;
   for(let k=0;k<chosen.length;k++){
    const pageNo=chosen[k],entry=pages[pageNo-1];if(!entry)continue;
-   const vp=entry.page.getViewport({scale:1.8}),canvas=document.createElement('canvas');canvas.width=Math.ceil(vp.width);canvas.height=Math.ceil(vp.height);
-   await entry.page.render({canvasContext:canvas.getContext('2d'),viewport:vp}).promise;
-   const pageWidth=Math.round(vp.width*20),pageHeight=Math.round(vp.height*20);
-   const imageRun=new ImageRun({data:toBytes(canvas.toDataURL('image/png')),transformation:{width:vp.width*96/72,height:vp.height*96/72},altText:{title:'Original PDF page '+pageNo,description:'Visual copy of PDF page '+pageNo}});
-   imageSections.push({properties:{page:{size:{width:pageWidth,height:pageHeight},margin:{top:0,right:0,bottom:0,left:0}}},children:[new Paragraph({children:[imageRun],spacing:{before:0,after:0}})]});
-   const items=entry.items.filter(it=>it.str&&it.str.trim()).map(it=>({text:it.str.trim(),x:Number(it.transform?.[4]||0),y:Number(it.transform?.[5]||0),w:Number(it.width||0),fontSize:Math.max(7,Math.min(36,Math.abs(Number(it.transform?.[3]||12)))),fontName:it.fontName||''}));
+   const vp=entry.page.getViewport({scale:1});
+   const pageWidth=Math.max(1,Math.round(vp.width*20));
+   const pageHeight=Math.max(1,Math.round(vp.height*20));
+   const items=entry.items.filter(it=>it.str&&it.str.trim()).map(it=>({
+    text:it.str,
+    x:Number(it.transform?.[4]||0),
+    y:Number(it.transform?.[5]||0),
+    w:Number(it.width||0),
+    fontSize:Math.max(4,Math.min(72,Math.abs(Number(it.transform?.[3]||12)))),
+    fontName:it.fontName||''
+   }));
+   if(items.length)foundAnyText=true;
    const lines=[];
-   for(const item of items){let line=lines.find(row=>Math.abs(row.y-item.y)<2.2);if(!line){line={y:item.y,items:[]};lines.push(line);}line.items.push(item);}
+   for(const item of items){
+    let line=lines.find(row=>Math.abs(row.y-item.y)<2.0);
+    if(!line){line={y:item.y,items:[]};lines.push(line);}
+    line.items.push(item);
+   }
    lines.sort((a,b)=>b.y-a.y);
-   const editableChildren=[];let previousY=null;
-   for(const line of lines){line.items.sort((a,b)=>a.x-b.x);let text='',prev=null;for(const item of line.items){if(prev){const gap=item.x-(prev.x+prev.w);if(gap>Math.max(1.2,prev.fontSize*.14)&&!/[\s-]$/.test(text))text+=' ';}text+=item.text;prev=item;}
-    text=text.replace(/[ \t]+/g,' ').trim();if(!text)continue;
-    const x=Math.max(0,line.items[0]?.x||0),size=Math.max(14,Math.min(72,Math.round((line.items.reduce((a,b)=>a+b.fontSize,0)/line.items.length)*2)));
-    const topGap=previousY===null?Math.max(0,entry.page.getViewport({scale:1}).height-line.y):Math.max(0,previousY-line.y-size/2);
-    const firstFont=line.items[0]?.fontName||'';
-    editableChildren.push(new Paragraph({children:[new TextRun({text,size,bold:/bold|black|heavy/i.test(firstFont),italics:/italic|oblique/i.test(firstFont)})],indent:{left:Math.round(x*20)},spacing:{before:Math.min(1800,Math.round(topGap*20)),after:0},keepLines:true}));
+   const children=[];
+   let previousY=null;
+   for(const line of lines){
+    line.items.sort((a,b)=>a.x-b.x);
+    const first=line.items[0];
+    let previousEnd=first.x;
+    const runs=[];
+    for(const item of line.items){
+     const gap=item.x-previousEnd;
+     if(gap>Math.max(1.5,item.fontSize*.18)){
+      const spaces=Math.min(30,Math.max(1,Math.round(gap/(item.fontSize*.25))));
+      runs.push(new TextRun({text:' '.repeat(spaces),font:'Arial',size:Math.round(item.fontSize*2)}));
+     }
+     const font=item.fontName;
+     runs.push(new TextRun({
+      text:item.text,
+      font:'Arial',
+      size:Math.max(8,Math.min(144,Math.round(item.fontSize*2))),
+      bold:/bold|black|heavy|demi/i.test(font),
+      italics:/italic|oblique/i.test(font)
+     }));
+     previousEnd=item.x+item.w;
+    }
+    const lineSize=Math.max(4,Math.min(72,line.items.reduce((sum,item)=>sum+item.fontSize,0)/line.items.length));
+    const topGap=previousY===null?Math.max(0,vp.height-line.y-lineSize):Math.max(0,previousY-line.y-lineSize);
+    children.push(new Paragraph({
+     children:runs,
+     indent:{left:Math.max(0,Math.round(first.x*20))},
+     spacing:{before:Math.min(30000,Math.round(topGap*20)),after:0,line:240},
+     keepLines:true,
+     widowControl:false
+    }));
     previousY=line.y;
    }
-   if(!editableChildren.length)editableChildren.push(new Paragraph({children:[new TextRun({text:'No selectable text was found on this page.'})]}));
-   editableSections.push({properties:{page:{size:{width:pageWidth,height:pageHeight},margin:{top:360,right:360,bottom:360,left:360}}},children:editableChildren});
-   canvas.width=canvas.height=1;setProgress((k+1)/chosen.length*100);
+   if(!children.length)children.push(new Paragraph({children:[new TextRun({text:' '})]}));
+   sections.push({
+    properties:{page:{size:{width:pageWidth,height:pageHeight},margin:{top:0,right:0,bottom:0,left:0}}},
+    children
+   });
+   setProgress((k+1)/chosen.length*100);
   }
-  if(!imageSections.length)throw Error('No pages were selected.');
-  const visualDoc=new Document({sections:imageSections});
-  const editableDoc=new Document({sections:editableSections});
-  const visualBlob=await Packer.toBlob(visualDoc),editableBlob=await Packer.toBlob(editableDoc);
-  const visualName=safeName(file,'layout-preserved.docx');
-  const editableName=safeName(file,'editable-text.docx');
-  out.innerHTML=result('Two Word files are ready. Choose the layout-preserved version for the closest visual match, or the editable-text version when you need to change the extracted text.');
-  const addDownload=(blob,name,label)=>{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.textContent=label;a.className='download';a.style.display='block';a.style.marginTop='12px';out.appendChild(a);};
-  addDownload(visualBlob,visualName,'Download layout-preserved Word');
-  addDownload(editableBlob,editableName,'Download editable-text Word');
+  if(!sections.length)throw Error('No pages were selected.');
+  if(!foundAnyText)throw Error('This PDF contains no selectable text. It appears to be scanned or image-based. OCR is needed before it can be converted into editable Word text.');
+  const doc=new Document({sections});
+  const blob=await Packer.toBlob(doc);
+  const name=safeName(file,'editable.docx');
+  out.innerHTML=result('Your editable Word document is ready. Text is editable, and the original PDF page sizes and text positions have been used to reconstruct the layout. Some complex PDF elements may still need small adjustments in Word.');
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.textContent='Download editable Word document';a.className='download';a.style.display='block';a.style.marginTop='12px';out.appendChild(a);
   return;
  }
  if(id==='exceltopdf'){
