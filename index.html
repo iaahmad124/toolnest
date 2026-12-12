@@ -23,11 +23,49 @@ main{padding:30px 0 60px}.heading{display:flex;align-items:end;justify-content:s
 .panel{margin:22px auto 0;max-width:980px;padding:26px;border-radius:17px;box-shadow:0 2px 8px #0f172a0a}.panelhead{align-items:center}.panel h3{font-size:26px;font-weight:850;letter-spacing:-.6px}.ui{max-width:none}.ui>label:first-child{margin-top:0}.ui input:not([type=checkbox]),.ui textarea,.ui select{background:#fff;border-color:#d8e1ed;border-radius:10px}.ui button.primary{padding:12px 20px;border-radius:10px}.pdf-preview{background:#f8fafc;border-radius:13px}.pdf-preview-grid{display:flex;flex-wrap:nowrap;align-items:flex-start;gap:12px;max-height:650px;overflow-x:auto;overflow-y:hidden;padding:4px 2px 14px;scrollbar-width:thin;scroll-snap-type:x proximity}.pdf-preview-grid>.page-card{flex:0 0 158px;width:158px;scroll-snap-align:start}.page-card{padding:9px;border-radius:11px}.page-card img{height:180px;background:#f1f5f9}.pdf-source-name{display:flex;align-items:center;gap:8px;margin:0 0 12px;padding:10px 12px;background:#fff;border:1px solid var(--line);border-radius:9px;color:#334155;font-size:13px;font-weight:750;overflow-wrap:anywhere}.pdf-source-name:before{content:"📄";font-size:17px;flex:0 0 auto}.pdf-file-group .pdf-preview-grid{margin-top:8px}.result{border-radius:11px}
 .info{gap:18px}.info>div{padding:4px}footer{margin-top:30px}
 .tool-crumb{max-width:980px;margin:22px auto 12px;color:#64748b;font-size:13px}.tool-crumb a{color:#64748b;text-decoration:none}.tool-intro{max-width:980px;margin:0 auto 18px;display:flex;align-items:flex-start;justify-content:space-between;gap:20px}.tool-intro h1{font-size:clamp(25px,3.5vw,36px);margin:4px 0 9px;letter-spacing:-.8px}.tool-intro p{color:#64748b;line-height:1.65;margin:0;max-width:760px}.tool-meta{display:flex;gap:15px;flex-wrap:wrap;font-size:12px;font-weight:700;margin-top:12px}.tool-meta span:first-child{color:#059669}.tool-meta span:last-child{color:#2563eb}.tool-ad{max-width:760px;margin:20px auto 22px;padding:0 12px}.tool-ad .ad-slot{min-height:90px;background:transparent}
-body.tool-mode .hero,body.tool-mode .home-ad,body.tool-mode .heading,body.tool-mode #filters,body.tool-mode #grid,body.tool-mode .pdf-directory,body.tool-mode .info,body.tool-mode main>section:not(#panel):not(.tool-intro){display:none!important}
+body.tool-mode .hero,body.tool-mode .home-ad,body.tool-mode .heading,body.tool-mode #filters,body.tool-mode #grid,body.tool-mode .pdf-directory,body.tool-mode .info,body.tool-mode main>section:not(#panel):not(.tool-intro):not(.tool-content){display:none!important}
 body.tool-mode main{padding-top:0}.tool-mode .panel{display:block!important;margin:0 auto 24px}.tool-mode .panelhead{display:none}.tool-mode #panel{padding:28px}.tool-mode .ui{max-width:100%}.tool-mode .tool-crumb,.tool-mode .tool-intro,.tool-mode .tool-ad{display:block}
 .tool-back{display:inline-flex;align-items:center;gap:7px;border:1px solid #dbe3ef;background:#fff;border-radius:9px;padding:9px 13px;color:#334155;text-decoration:none;font-size:13px;font-weight:700;white-space:nowrap}.tool-share{border:1px solid #dbe3ef;background:#fff;border-radius:9px;padding:9px 13px;color:#334155;font-size:13px;font-weight:700;cursor:pointer}
 @media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.tool-intro{padding:0 22px}}
 @media(max-width:650px){.nav{height:auto;min-height:64px;gap:10px}.nav nav{gap:3px!important}.nav nav a{padding:8px 6px}.grid{grid-template-columns:1fr}.tool{min-height:165px}.filters{padding:10px}.tool-intro{display:block}.tool-back{margin-top:12px}.tool-mode #panel{padding:18px}.tool-mode .panel{padding:18px}.pdf-preview-grid>.page-card{flex-basis:138px;width:138px}.page-card img{height:145px}.heading{display:block}}
+</style><style>
+/* Per-tool learning content, matching the reference tool-page layout */
+.tool-content{max-width:980px;margin:0 auto 36px;gap:20px}
+.tool-content[hidden]{display:none!important}
+.tool-info-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px;margin:20px 0;box-shadow:0 2px 8px #0f172a08}
+.tool-info-card h2{font-size:19px;margin:0 0 14px;font-weight:850;letter-spacing:-.25px}
+.tool-info-card>p{font-size:13px;color:var(--muted);line-height:1.7;margin:0 0 14px}
+.how-steps{list-style:none;counter-reset:guide;display:grid;gap:11px;padding:0;margin:14px 0 0}
+.how-steps li{counter-increment:guide;display:flex;align-items:flex-start;gap:11px;color:#475569;font-size:13px;line-height:1.55}
+.how-steps li:before{content:counter(guide);flex:0 0 22px;height:22px;border-radius:50%;background:#eaf2ff;color:#2563eb;display:grid;place-items:center;font-weight:800;font-size:11px}
+.benefit-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.benefit-item{border:1px solid #e8edf4;background:#f8fafc;border-radius:10px;padding:11px 12px;font-size:12px;line-height:1.5;color:#475569}
+.benefit-item strong{display:block;color:#1e293b;margin-bottom:3px;font-size:12px}
+.benefit-item:first-child{background:#f0f7ff;border-color:#d6e8ff}
+.benefit-item:nth-child(2){background:#f0fdf8;border-color:#d0f5e5}
+.faq-list{display:grid;gap:9px}
+.faq-item{border:1px solid #dfe6ef;border-radius:10px;overflow:hidden;background:#fff}
+.faq-item summary{cursor:pointer;list-style:none;padding:13px 15px;background:#f8fafc;font-size:13px;font-weight:750;color:#253247;display:flex;justify-content:space-between;gap:12px}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary:after{content:'⌄';color:#64748b}
+.faq-item[open] summary:after{content:'⌃'}
+.faq-answer{padding:13px 15px;color:#64748b;font-size:12px;line-height:1.65;border-top:1px solid #edf1f5}
+.related-section{margin:24px 0 10px}
+.related-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.related-heading h2{font-size:18px;margin:0}
+.related-heading a{font-size:12px;color:#2563eb;text-decoration:none;font-weight:700}
+.related-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.related-tool{border:1px solid var(--line);border-radius:12px;background:#fff;padding:13px;text-decoration:none;color:#172033;min-width:0;display:flex;flex-direction:column;gap:7px;min-height:125px}
+.related-tool:hover{border-color:#a9c5fa;box-shadow:0 6px 16px #1e3a8a10}
+.related-tool .ico{width:32px;height:32px;font-size:16px;margin:0}
+.related-tool strong{font-size:12px;line-height:1.35}
+.related-tool small{font-size:11px;line-height:1.4;color:#64748b}
+.related-tool span:last-child{font-size:11px;color:#2563eb;font-weight:750;margin-top:auto}
+body.tool-mode .tool-ad#toolAdTop{display:none!important}
+body.tool-mode .tool-ad#toolAdBottom{display:block!important}
+body.tool-mode .tool-content{display:block}
+@media(max-width:700px){.tool-info-card{padding:18px}.related-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.benefit-grid{grid-template-columns:1fr}}
+@media(max-width:390px){.related-grid{grid-template-columns:1fr}}
 </style><script type="application/ld+json">{
   "@context": "https://schema.org",
   "@type": "WebSite",
@@ -41,6 +79,27 @@ body.tool-mode main{padding-top:0}.tool-mode .panel{display:block!important;marg
 <div class="home-ad"><div class="ad-slot" aria-label="Advertisement">ADVERTISEMENT</div></div>
 <main class="wrap" id="tools"><div class="heading"><h2>Explore all tools</h2><p>Select a tool to get started.</p></div><div class="filters" id="filters"></div><div class="grid" id="grid"></div>
 <div class="tool-crumb" id="toolCrumb" hidden><a href="/">Home</a> &nbsp;›&nbsp; <a href="/#tools">Tools</a> &nbsp;›&nbsp; <strong id="crumbTitle">Tool</strong></div><section class="tool-intro" id="toolIntro" hidden><div><div class="eyebrow" style="color:#2563eb;letter-spacing:.3px">Free browser-based tool</div><h1 id="toolHeading">Tool</h1><p id="toolDescription"></p><div class="tool-meta"><span>✓ 100% Private (runs locally where supported)</span><span>⚡ No signup required</span></div></div><div style="display:flex;gap:8px;flex-wrap:wrap"><a class="tool-back" href="/#tools">← All tools</a><button class="tool-share" id="shareTool" type="button">♧ Share Tool</button></div></section><div class="tool-ad" id="toolAdTop" hidden><div class="ad-slot" aria-label="Advertisement">ADVERTISEMENT</div></div><section class="panel" id="panel"><div class="panelhead"><h3 id="panelTitle">Tool</h3><button class="close" id="close">Close ✕</button></div><div class="ui" id="ui"></div></section><div class="tool-ad" id="toolAdBottom" hidden><div class="ad-slot" aria-label="Advertisement">ADVERTISEMENT</div></div>
+<section class="tool-content" id="toolContent" hidden aria-label="Tool guide and information">
+  <section class="tool-info-card">
+    <h2>▣ How to Use <span id="howToolName">this tool</span></h2>
+    <p id="howIntro"></p>
+    <ol class="how-steps" id="howSteps"></ol>
+  </section>
+  <section class="tool-info-card">
+    <h2>✦ Why Use IMTLOVEPDF's <span id="whyToolName">tool</span>?</h2>
+    <p id="whyIntro"></p>
+    <div class="benefit-grid" id="whyBenefits"></div>
+  </section>
+  <section class="tool-info-card">
+    <h2>ⓘ Frequently Asked Questions</h2>
+    <div class="faq-list" id="toolFaqs"></div>
+  </section>
+  <section class="related-section">
+    <div class="related-heading"><h2>Related Tools</h2><a href="/#tools">View all tools →</a></div>
+    <div class="related-grid" id="relatedTools"></div>
+  </section>
+</section>
+
 <section class="pdf-directory" aria-labelledby="pdf-directory-title" style="background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;margin-top:22px">
 <h2 id="pdf-directory-title" style="margin:0 0 10px">Free PDF Tools</h2>
 <p style="color:var(--muted);line-height:1.7;font-size:14px">Choose a dedicated guide for the PDF task you need. Each guide explains the converter, supported files, how to use it and links directly to the browser-based tool. Your files are processed locally in your browser for the supported tools.</p>
@@ -79,6 +138,7 @@ const tools=[
 ['pdftopowerpoint','PDF to PowerPoint','PDF','📊','Create PowerPoint slides from PDF pages.']
 ];
 const cats=['All','PDF','Image','Text','Calculators','Converters','Developer','Security','Other'];let active='All';const $=id=>document.getElementById(id);
+document.addEventListener('click',e=>{const link=e.target.closest('[data-related]');if(link){e.preventDefault();openTool(link.dataset.related);}});
 function render(){ $('filters').innerHTML=cats.map(c=>`<button class="chip ${active===c?'active':''}" data-cat="${c}">${c}</button>`).join('');const q=$('search').value.toLowerCase();const list=tools.filter(t=>(active==='All'||t[2]===active)&&t.join(' ').toLowerCase().includes(q));$('grid').innerHTML=list.length?list.map(t=>`<button class="tool" data-id="${t[0]}"><span class="ico">${t[3]}</span><strong>${t[1]}</strong><small>${t[4]}</small></button>`).join(''):'<div class="empty">No tools found. Try another search.</div>'; }
 $('filters').addEventListener('click',e=>{if(e.target.dataset.cat){active=e.target.dataset.cat;render();}});$('grid').addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(b)openTool(b.dataset.id);});const heroSearch=$('search'),stickySearch=$('stickySearch'),stickySearchBar=$('stickySearchBar');heroSearch.addEventListener('input',()=>{stickySearch.value=heroSearch.value;render();});stickySearch.addEventListener('input',()=>{heroSearch.value=stickySearch.value;render();});$('searchBtn').onclick=render;$('stickySearchBtn').onclick=render;const updateStickySearch=()=>{const r=heroSearch.getBoundingClientRect();stickySearchBar.classList.toggle('visible',r.bottom<68);};window.addEventListener('scroll',updateStickySearch,{passive:true});window.addEventListener('resize',updateStickySearch);updateStickySearch();$('close').onclick=()=>{history.pushState({},'', '/');showHome();};$('year').textContent=new Date().getFullYear();$('shareTool').onclick=async()=>{try{await navigator.clipboard.writeText(location.href);$('shareTool').textContent='Link Copied!';}catch(e){window.prompt('Copy this tool link:',location.href);}};
 const field=(label,id,type='text',ph='')=>`<label>${label}</label><input id="${id}" type="${type}" placeholder="${ph}">`;const btn=label=>`<button class="primary" id="run">${label}</button>`;
@@ -106,7 +166,123 @@ case'pdftopowerpoint':return `<label>Choose PDF file</label><input id="officeFil
 case'imagetopdf':return `<label>Select image files</label><input id="images" type="file" accept="image/*" multiple><div id="imagePreview" class="pdf-preview"><div class="preview-empty">Choose images to preview and select which ones to include in the PDF.</div></div><label>Page size</label><select id="pageSize"><option value="a4">A4</option><option value="letter">Letter</option></select>${btn('Create PDF')}<div id="out"></div><p class="note">Images are combined into a PDF locally in your browser.</p>`;
 }}
 function pdfNote(){return '<p class="note">Your PDF is processed locally in this browser and is not uploaded to IMTLOVEPDF. Large files may take longer.</p>';}
-function openTool(id){const t=tools.find(x=>x[0]===id);if(!t)return;const url=new URL(window.location.href);url.searchParams.set('tool',id);if(url.pathname!=='/'&&url.pathname!=='/index.html')url.pathname='/';history.pushState({tool:id},'',url);document.body.classList.add('tool-mode');$('toolCrumb').hidden=false;$('toolIntro').hidden=false;$('toolAdTop').hidden=false;$('toolAdBottom').hidden=false;$('crumbTitle').textContent=t[1];$('toolHeading').textContent=t[1];$('toolDescription').textContent=t[4];$('panelTitle').textContent=t[1];document.title=t[1]+' | Free Online Tool | IMTLOVEPDF';let canonical=document.querySelector('link[rel=canonical]');if(canonical)canonical.href='https://www.ilovepdf.com.co/?tool='+encodeURIComponent(id);$('ui').innerHTML=markup(id);$('panel').classList.add('show');wire(id);window.scrollTo({top:0,behavior:'instant'});}function showHome(){document.body.classList.remove('tool-mode');$('toolCrumb').hidden=true;$('toolIntro').hidden=true;$('toolAdTop').hidden=true;$('toolAdBottom').hidden=true;$('panel').classList.remove('show');document.title='Free PDF Tools and Office Converters Online | IMTLOVEPDF';let canonical=document.querySelector('link[rel=canonical]');if(canonical)canonical.href='https://www.ilovepdf.com.co/';}window.addEventListener('popstate',()=>{const id=new URLSearchParams(location.search).get('tool');if(id&&tools.some(t=>t[0]===id)){document.body.classList.add('tool-mode');openToolFromHistory(id);}else showHome();});function openToolFromHistory(id){const t=tools.find(x=>x[0]===id);if(!t)return;$('toolCrumb').hidden=false;$('toolIntro').hidden=false;$('toolAdTop').hidden=false;$('toolAdBottom').hidden=false;$('crumbTitle').textContent=t[1];$('toolHeading').textContent=t[1];$('toolDescription').textContent=t[4];$('panelTitle').textContent=t[1];document.title=t[1]+' | Free Online Tool | IMTLOVEPDF';$('ui').innerHTML=markup(id);$('panel').classList.add('show');wire(id);} 
+
+const toolHowTo={
+word:['Paste or type your text in the input box.','Review the live word, character and sentence counts.','Edit your text and watch the totals update automatically.'],
+case:['Paste the text you want to change.','Choose uppercase, lowercase, title case or sentence case.','Click Convert Text and copy the updated result.'],
+spaces:['Paste the text containing extra spaces or blank lines.','Click the cleanup button to normalize spacing.','Copy the cleaned text from the result area.'],
+reverse:['Enter the text you want to reverse.','Choose whether to reverse characters or word order.','Run the tool and copy the result.'],
+age:['Choose your date of birth.','Click Calculate Age.','Read your age in years, months and days.'],
+percent:['Enter the percentage and the number.','Click Calculate to work out the percentage value.','Review the result displayed below the form.'],
+discount:['Enter the original price and discount percentage.','Click Calculate.','Review both the amount saved and the final price.'],
+bmi:['Enter your weight in kilograms and height in centimetres.','Click Calculate to work out your BMI.','Use the result as general information, not a medical diagnosis.'],
+length:['Enter the value you want to convert.','Choose the starting and target units.','Click Convert to see the converted measurement.'],
+temp:['Enter the temperature value.','Choose the original and target temperature scales.','Click Convert to see the result.'],
+json:['Paste your JSON data into the editor.','Click Format to validate and indent the JSON.','Copy the formatted output if the JSON is valid.'],
+url:['Paste the text or URL component.','Choose Encode or Decode.','Run the conversion and copy the resulting text.'],
+password:['Choose the password length and whether to include symbols.','Generate a password.','Copy it and store it securely in a password manager.'],
+qr:['Enter the text, contact detail or URL for the QR code.','Click Generate QR Code.','Scan the displayed code to check it before sharing.'],
+resize:['Choose the image you want to resize.','Enter the target width and height.','Download the resized image and check its dimensions.'],
+compress:['Choose the image you want to compress.','Adjust the quality setting if available.','Download the smaller image and compare its quality.'],
+pdf:['Select the PDF files you want to combine.','Check the horizontal page previews and arrange files in the required order.','Click Merge PDF and download the combined document.'],
+split:['Upload the PDF and review its page thumbnails.','Choose the pages or ranges you want to separate.','Run Split PDF and download the resulting files.'],
+pdfcompress:['Upload the PDF and review its page previews.','Choose the available compression settings.','Click Compress PDF and download the result.'],
+rotate:['Upload the PDF and inspect the page thumbnails.','Rotate individual pages or choose the all-pages option.','Apply the rotation and download the updated PDF.'],
+deletepages:['Upload the PDF and select the pages to remove.','Check the selected-page indicators carefully.','Click Delete Pages and download the revised PDF.'],
+extract:['Upload the PDF and select the pages to keep.','Review your selection in the page preview.','Click Extract Pages to create a new PDF.'],
+imagetopdf:['Select one or more JPG, PNG or WebP images.','Review the image thumbnails and arrange them in the desired order.','Choose the page settings and click Convert to PDF.'],
+pdftoimages:['Upload the PDF and review its page previews.','Choose the pages you want to export and the available image format.','Convert and download the generated page images.'],
+pagenumbers:['Upload the PDF and preview its pages.','Choose the page-number position and style.','Apply the numbering and download the updated PDF.'],
+pdftext:['Upload a PDF containing selectable text.','Wait for the pages to be read in your browser.','Copy or download the extracted text. Scanned pages may not contain selectable text.'],
+wordtopdf:['Select a DOCX Word document.','Review the generated page previews and page selection.','Click Convert to PDF and download the document.'],
+pdftoword:['Upload the PDF and review its page previews.','The converter extracts selectable text and reconstructs an editable Word document.','Download the DOCX and review its formatting in Word. Complex layouts may need manual adjustment.'],
+exceltopdf:['Select an Excel workbook.','Review the worksheet page previews and choose the pages to include.','Click Convert to PDF and download the PDF.'],
+pdftoexcel:['Upload a PDF containing selectable table or text data.','Review the PDF page previews.','Convert and download the Excel workbook, then check the extracted columns.'],
+powerpointtopdf:['Select a PPTX presentation.','Review the slide previews and choose the slides to include.','Click Convert to PDF and download the resulting document.'],
+pdftopowerpoint:['Upload the PDF and review its page previews.','Choose the pages you want to turn into slides.','Create and download the PowerPoint file. Review slide content after conversion.']
+};
+const toolFaq={
+word:[['Does the counter update while I type?','Yes. The word, character, no-space character and sentence totals update as you edit the text.'],['Is my text uploaded?','The counter runs in your browser; the text is not sent to our server by this tool.']],
+case:[['Which text styles can I choose?','You can convert text to uppercase, lowercase, title case or sentence case.'],['Does it change the meaning of my text?','No. It changes letter casing only; review names and abbreviations after conversion.']],
+spaces:[['What spacing does this tool clean?','It removes repeated spaces and tabs and reduces excessive blank lines.'],['Will it rewrite my sentences?','No. It cleans whitespace without intentionally changing the words.']],
+reverse:[['Can I reverse words as well as characters?','Yes. Choose between reversing all characters and reversing the order of words.'],['Does the tool keep punctuation?','Punctuation is retained as part of the text being reversed.']],
+age:[['What information do I need?','Enter a valid date of birth. The tool calculates the elapsed years, months and days.'],['Can I enter a future date?','No. A date of birth in the future is rejected.']],
+percent:[['How do I calculate a percentage of a number?','Enter the percentage and the number, then select Calculate.'],['Can I calculate zero values?','Yes. Zero is accepted as a non-negative input.']],
+discount:[['What does the discount calculator show?','It calculates the amount saved and the final price after the discount.'],['Can I enter a discount above 100%?','No. The discount must be between 0 and 100 percent.']],
+bmi:[['Which units should I enter?','Enter weight in kilograms and height in centimetres.'],['Is BMI a medical diagnosis?','No. BMI is a general screening measure and does not replace professional medical advice.']],
+length:[['Which length units are supported?','The converter supports millimetres, centimetres, metres, kilometres, inches and feet.'],['Can I convert in either direction?','Yes. Choose any supported starting and target units.']],
+temp:[['Which temperature scales are supported?','You can convert between Celsius, Fahrenheit and Kelvin.'],['Can Kelvin be negative?','No. Values below absolute zero are not accepted for Kelvin input.']],
+json:[['What happens if my JSON is invalid?','The formatter reports a parsing error so you can correct the JSON syntax.'],['Does formatting change the data values?','No. It changes indentation and whitespace, not the parsed values.']],
+url:[['What is URL encoding used for?','It converts characters into a representation that can safely appear in a URL component.'],['Can I decode encoded text?','Yes. Choose Decode to convert percent-encoded text back to readable characters.']],
+password:[['Are passwords generated randomly?','The tool uses the browser cryptographic random number generator.'],['Should I reuse a generated password?','No. Use a unique password for each account and store it securely.']],
+qr:[['What can a QR code contain?','It can encode text or a web address that a QR reader can scan.'],['Should I test the QR code?','Yes. Scan it with a phone before printing or sharing it.']],
+resize:[['Can I set custom image dimensions?','Yes. Enter the target width and height in pixels.'],['Will resizing preserve the original file?','The original upload is not overwritten; the resized image is downloaded as a new file.']],
+compress:[['Does image compression reduce quality?','It can. Lower quality settings generally create smaller files, so check the downloaded image.'],['Which images can I compress?','Choose a supported image file from your device.']],
+pdf:[['Can I merge multiple PDFs?','Yes. Select multiple PDF files and arrange them in the order you want before merging.'],['Can I change the order?','Use the page/file preview controls where available to check and arrange the sequence before processing.']],
+split:[['Can I split a PDF into separate pages?','Yes. Select the pages or ranges you want to separate using the available controls.'],['Does splitting change the original PDF?','No. The tool creates new output files and leaves your original upload unchanged.']],
+pdfcompress:[['Will compression always make a PDF smaller?','Not necessarily. Results depend on the original content and compression settings.'],['Does this tool preserve vector text?','This version rebuilds pages as images, so text in the output may no longer be selectable.']],
+rotate:[['Can I rotate only one page?','Yes. Select individual pages in the preview or use the all-pages option.'],['Can I check the rotation first?','Review the page thumbnails before downloading the updated PDF.']],
+deletepages:[['Can I delete more than one page?','Yes. Select multiple page thumbnails before applying the deletion.'],['Can I restore deleted pages in the output?','The downloaded file excludes the selected pages. Keep your original PDF if you may need them later.']],
+extract:[['Can I extract several pages at once?','Yes. Select multiple pages or page ranges to create a new PDF.'],['Does extraction remove pages from my original?','No. It creates a separate PDF containing the selected pages.']],
+imagetopdf:[['Which image formats are supported?','You can combine JPG, PNG and WebP images into a multi-page PDF.'],['Can I control page size and orientation?','Yes. Choose the available paper size, orientation and margin settings before creating the PDF.']],
+pdftoimages:[['Does each PDF page become an image?','Yes. The tool exports selected PDF pages as image files.'],['Can I export selected pages only?','Yes. Use the page preview and selection controls where available.']],
+pagenumbers:[['Can I choose where page numbers appear?','Use the available position and style settings before applying page numbers.'],['Will the original PDF be overwritten?','No. The numbered PDF is downloaded as a separate output file.']],
+pdftext:[['Can this extract text from scanned PDFs?','This version extracts selectable PDF text. Scanned pages that contain only images need OCR.'],['Does it preserve the original page layout?','The output is extracted text, not a visual copy of the original PDF layout.']],
+wordtopdf:[['Which Word format is supported?','This converter is designed for DOCX Word documents.'],['Will the PDF match every Word layout exactly?','Simple text and page settings are supported; complex floating objects, fonts and layouts may need checking.']],
+pdftoword:[['Will the Word document be editable?','The converter creates an editable DOCX from selectable PDF text.'],['Will photos and complex CV designs be identical?','The browser-based reconstruction aims to preserve layout, but some complex graphics and flattened content may need manual adjustment.']],
+exceltopdf:[['Which Excel files can I convert?','This converter is designed for Excel workbooks such as XLSX files.'],['Will every print setting be preserved?','Common page sizes and worksheet content are supported; advanced print layouts should be checked in the output.']],
+pdftoexcel:[['Does it extract tables into cells?','It reconstructs rows from selectable PDF text positions; complex tables may need adjustment.'],['Can it read scanned PDFs?','Scanned PDFs need OCR. This converter extracts selectable text.']],
+powerpointtopdf:[['Which presentation format is supported?','This converter is designed for PPTX PowerPoint presentations.'],['Will animations be included in the PDF?','No. A PDF is static, so slide animations and transitions are not retained.']],
+pdftopowerpoint:[['Will the slides be editable?','This version creates slides from PDF pages; page artwork may be placed as an image rather than editable text.'],['Can I choose which pages become slides?','Use the page selection controls where available before creating the presentation.']]
+};
+const relatedMap={
+word:['case','spaces','reverse','json'],case:['word','spaces','reverse','url'],spaces:['word','case','reverse','url'],reverse:['word','case','spaces','url'],
+age:['percent','discount','bmi','length'],percent:['discount','bmi','age','length'],discount:['percent','bmi','age','length'],bmi:['age','percent','length','temp'],
+length:['temp','percent','age','bmi'],temp:['length','bmi','age','percent'],json:['url','word','spaces','qr'],url:['qr','json','word','password'],password:['qr','url','json','word'],qr:['url','password','resize','compress'],
+resize:['compress','imagetopdf','pdftoimages','pdf'],compress:['resize','imagetopdf','pdftoimages','pdf'],
+pdf:['split','pdfcompress','rotate','imagetopdf'],split:['extract','deletepages','rotate','pdf'],pdfcompress:['pdf','split','pdftoimages','pdftext'],rotate:['pdf','deletepages','extract','split'],deletepages:['extract','rotate','split','pdf'],extract:['deletepages','split','pdf','rotate'],imagetopdf:['pdftoimages','pdf','compress','resize'],pdftoimages:['imagetopdf','pdf','pdfcompress','pdftext'],pagenumbers:['pdf','rotate','merge','split'],pdftext:['pdftoword','pdftoexcel','pdf','pdftoimages'],
+wordtopdf:['pdftoword','exceltopdf','powerpointtopdf','pdf'],pdftoword:['wordtopdf','pdftext','pdftoexcel','pdf'],exceltopdf:['pdftoexcel','wordtopdf','powerpointtopdf','pdf'],pdftoexcel:['exceltopdf','pdftoword','pdftext','pdf'],powerpointtopdf:['pdftopowerpoint','wordtopdf','exceltopdf','pdf'],pdftopowerpoint:['powerpointtopdf','pdftoword','pdf','pdftoimages']
+};
+function renderToolContent(id,t){
+ const name=t[1],category=t[2],steps=toolHowTo[id]||['Choose the input you want to work with.','Set the available options for this tool.','Run the tool and review or download the result.'];
+ const faqs=toolFaq[id]||[['How do I use '+name+'?','Choose your input, follow the on-screen options and run the tool to view the result.'],['Are there any file limits?','Supported input types and browser memory can affect the size of files you can process.']];
+ const benefits=category==='PDF'?[
+ ['Fast browser workflow','Use the tool directly from this page without creating an account.'],
+ ['Privacy-minded processing','Supported document operations run locally in your browser.'],
+ ['Page-level control','Preview pages and use selection controls where the tool provides them.'],
+ ['Keep your original','Your uploaded source file is not overwritten by the downloaded result.']
+ ]:category==='Image'?[
+ ['Simple image workflow','Choose an image and adjust the available settings in one place.'],
+ ['Browser-based processing','Image changes are made in your browser.'],
+ ['Preview before saving','Review your chosen image and output settings.'],
+ ['Keep the source image','Download the result separately from your original upload.']
+ ]:category==='Text'||category==='Developer'||category==='Security'?[
+ ['Quick results','Enter or paste your content and run the selected text utility.'],
+ ['No account required','Use the tool without creating an account.'],
+ ['Clear controls','Options are presented alongside the input and result.'],
+ ['Copy your output','Copy the generated or transformed content for use elsewhere.']
+ ]:category==='Calculators'||category==='Converters'?[
+ ['Easy inputs','Enter the values and choose the units or settings where needed.'],
+ ['Instant calculation','See the result directly on the page.'],
+ ['Clear results','The output is displayed in a simple, readable format.'],
+ ['No account required','Use the calculator or converter without signing up.']
+ ]:[
+ ['Straightforward workflow','Follow the on-screen steps to create your result.'],
+ ['No account required','Open the tool and use it directly.'],
+ ['Simple controls','The input and available options are kept together.'],
+ ['Review before sharing','Check the result before copying or downloading it.']
+ ];
+ $('toolContent').hidden=false;$('howToolName').textContent=name;$('whyToolName').textContent=name;
+ $('howIntro').textContent='Follow these steps to use '+name+' directly in your browser. No account is required.';
+ $('whyIntro').textContent=t[4]+' IMTLOVEPDF provides a simple browser-based workflow with clear controls so you can complete the task and review the result.';
+ $('howSteps').innerHTML=steps.map(x=>'<li>'+x+'</li>').join('');
+ $('whyBenefits').innerHTML=benefits.map(x=>'<div class="benefit-item"><strong>'+x[0]+'</strong>'+x[1]+'</div>').join('');
+ $('toolFaqs').innerHTML=faqs.map(x=>'<details class="faq-item"><summary>'+x[0]+'</summary><div class="faq-answer">'+x[1]+'</div></details>').join('');
+ const related=(relatedMap[id]||tools.filter(x=>x[0]!==id).slice(0,4).map(x=>x[0])).map(key=>tools.find(x=>x[0]===key)).filter(Boolean);
+ $('relatedTools').innerHTML=related.map(x=>'<a class="related-tool" href="/?tool='+encodeURIComponent(x[0])+'" data-related="'+x[0]+'"><span class="ico">'+x[3]+'</span><strong>'+x[1]+'</strong><small>'+x[4]+'</small><span>Open Tool →</span></a>').join('');
+}
+
+function openTool(id){const t=tools.find(x=>x[0]===id);if(!t)return;const url=new URL(window.location.href);url.searchParams.set('tool',id);if(url.pathname!=='/'&&url.pathname!=='/index.html')url.pathname='/';history.pushState({tool:id},'',url);document.body.classList.add('tool-mode');$('toolCrumb').hidden=false;$('toolIntro').hidden=false;$('toolAdTop').hidden=false;$('toolAdBottom').hidden=false;$('crumbTitle').textContent=t[1];$('toolHeading').textContent=t[1];$('toolDescription').textContent=t[4];$('panelTitle').textContent=t[1];document.title=t[1]+' | Free Online Tool | IMTLOVEPDF';let canonical=document.querySelector('link[rel=canonical]');if(canonical)canonical.href='https://www.ilovepdf.com.co/?tool='+encodeURIComponent(id);$('ui').innerHTML=markup(id);$('panel').classList.add('show');wire(id);renderToolContent(id,t);window.scrollTo({top:0,behavior:'instant'});}function showHome(){document.body.classList.remove('tool-mode');if($('toolContent'))$('toolContent').hidden=true;$('toolCrumb').hidden=true;$('toolIntro').hidden=true;$('toolAdTop').hidden=true;$('toolAdBottom').hidden=true;$('panel').classList.remove('show');document.title='Free PDF Tools and Office Converters Online | IMTLOVEPDF';let canonical=document.querySelector('link[rel=canonical]');if(canonical)canonical.href='https://www.ilovepdf.com.co/';}window.addEventListener('popstate',()=>{const id=new URLSearchParams(location.search).get('tool');if(id&&tools.some(t=>t[0]===id)){document.body.classList.add('tool-mode');openToolFromHistory(id);}else showHome();});function openToolFromHistory(id){const t=tools.find(x=>x[0]===id);if(!t)return;$('toolCrumb').hidden=false;$('toolIntro').hidden=false;$('toolAdTop').hidden=false;$('toolAdBottom').hidden=false;$('crumbTitle').textContent=t[1];$('toolHeading').textContent=t[1];$('toolDescription').textContent=t[4];$('panelTitle').textContent=t[1];document.title=t[1]+' | Free Online Tool | IMTLOVEPDF';$('ui').innerHTML=markup(id);$('panel').classList.add('show');wire(id);renderToolContent(id,t);} 
 function download(blob,name){const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.className='download';a.textContent='Download '+name;$('out').appendChild(a);a.click();setTimeout(()=>URL.revokeObjectURL(url),120000);}
 function pagesFromInput(value,total){if(!value.trim())throw Error('Select at least one page in the preview.');const set=new Set();for(const part of value.split(',')){const p=part.trim();if(/^\d+$/.test(p)){const n=Number(p);if(n<1||n>total)throw Error(`Page numbers must be between 1 and ${total}.`);set.add(n);continue;}const m=p.match(/^(\d+)\s*-\s*(\d+)$/);if(!m)throw Error('Invalid page selection: '+p);let a=Number(m[1]),b=Number(m[2]);if(a>b)[a,b]=[b,a];if(a<1||b>total)throw Error(`Page numbers must be between 1 and ${total}.`);if(b-a>total)throw Error('Page range is too large.');for(let n=a;n<=b;n++)set.add(n);}return [...set].sort((a,b)=>a-b);}
 window.pdfSelectedPages=new Set();window.mergeSelections=new Map();
@@ -318,7 +494,7 @@ render();
 // Open a tool automatically when a visitor arrives from one of its SEO landing pages.
 const requestedTool = new URLSearchParams(window.location.search).get('tool');
 if (requestedTool && tools.some(tool => tool[0] === requestedTool)) {
-  const t=tools.find(x=>x[0]===requestedTool);document.body.classList.add('tool-mode');$('toolCrumb').hidden=false;$('toolIntro').hidden=false;$('toolAdTop').hidden=false;$('toolAdBottom').hidden=false;$('crumbTitle').textContent=t[1];$('toolHeading').textContent=t[1];$('toolDescription').textContent=t[4];$('panelTitle').textContent=t[1];document.title=t[1]+' | Free Online Tool | IMTLOVEPDF';const canonical=document.querySelector('link[rel=canonical]');if(canonical)canonical.href='https://www.ilovepdf.com.co/?tool='+encodeURIComponent(requestedTool);$('ui').innerHTML=markup(requestedTool);$('panel').classList.add('show');wire(requestedTool);
+  const t=tools.find(x=>x[0]===requestedTool);document.body.classList.add('tool-mode');$('toolCrumb').hidden=false;$('toolIntro').hidden=false;$('toolAdTop').hidden=false;$('toolAdBottom').hidden=false;$('crumbTitle').textContent=t[1];$('toolHeading').textContent=t[1];$('toolDescription').textContent=t[4];$('panelTitle').textContent=t[1];document.title=t[1]+' | Free Online Tool | IMTLOVEPDF';const canonical=document.querySelector('link[rel=canonical]');if(canonical)canonical.href='https://www.ilovepdf.com.co/?tool='+encodeURIComponent(requestedTool);$('ui').innerHTML=markup(requestedTool);$('panel').classList.add('show');wire(requestedTool);renderToolContent(requestedTool,t);
 }
 </script>
 
