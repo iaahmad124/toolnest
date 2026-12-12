@@ -28,6 +28,25 @@ body.tool-mode main{padding-top:0}.tool-mode .panel{display:block!important;marg
 .tool-back{display:inline-flex;align-items:center;gap:7px;border:1px solid #dbe3ef;background:#fff;border-radius:9px;padding:9px 13px;color:#334155;text-decoration:none;font-size:13px;font-weight:700;white-space:nowrap}.tool-share{border:1px solid #dbe3ef;background:#fff;border-radius:9px;padding:9px 13px;color:#334155;font-size:13px;font-weight:700;cursor:pointer}
 @media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.tool-intro{padding:0 22px}}
 @media(max-width:650px){.nav{height:auto;min-height:64px;gap:10px}.nav nav{gap:3px!important}.nav nav a{padding:8px 6px}.grid{grid-template-columns:1fr}.tool{min-height:165px}.filters{padding:10px}.tool-intro{display:block}.tool-back{margin-top:12px}.tool-mode #panel{padding:18px}.tool-mode .panel{padding:18px}.pdf-preview-grid>.page-card{flex-basis:138px;width:138px}.page-card img{height:145px}.heading{display:block}}
+
+/* Universal upload panel, responsive ad layout and compact directory cards */
+
+.header-actions{display:flex;align-items:center;gap:10px;margin-left:auto}.header-search{height:38px;width:205px;display:flex;align-items:center;gap:8px;padding:0 11px;border:1px solid #e2e8f0;border-radius:11px;background:#f8fafc;color:#94a3b8}.header-search input{width:100%;min-width:0;border:0;outline:0;background:transparent;font:inherit;font-size:12px;color:#334155}.explore-tools{white-space:nowrap;background:#2563eb;color:#fff!important;text-decoration:none;padding:10px 13px;border-radius:10px;font-size:12px;font-weight:800}
+@media(max-width:1100px){.header-search{width:155px}.header-ad{display:none}}
+@media(max-width:800px){.header-actions{display:none}}
+
+.brand{display:flex;align-items:center;gap:10px;letter-spacing:0}.brand-mark{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#4f46e5,#2563eb);color:#fff;display:grid;place-items:center;font-size:26px;box-shadow:0 5px 12px #2563eb26}.brand-name{font-weight:850;color:#172033}.brand-name:after{content:'100% FREE UTILITIES';display:block;font-size:9px;letter-spacing:.6px;color:#94a3b8;font-weight:700;margin-top:-2px}
+.header-ad{width:112px;height:28px;flex:0 0 112px;border:1px solid #e6ebf2;border-radius:6px;background:#fbfcfe;color:#a0aaba;display:flex;align-items:center;justify-content:center;font-size:8px;font-weight:750;letter-spacing:.4px;margin-left:12px}
+.side-ad{position:fixed;top:118px;width:150px;height:600px;max-height:calc(100vh - 140px);border:1px solid #e6ebf2;border-radius:8px;background:#fff;color:#a0aaba;display:none;align-items:center;justify-content:center;z-index:2;font-size:9px;font-weight:750;letter-spacing:.6px;writing-mode:vertical-rl}.side-ad-left{left:max(8px,calc((100vw - 1280px)/2 - 166px))}.side-ad-right{right:max(8px,calc((100vw - 1280px)/2 - 166px))}
+.home-ad .ad-slot,.tool-ad .ad-slot{min-height:90px}.home-ad{margin:18px auto 0}.tool{min-height:158px;padding:15px}.grid{gap:13px}.ico{width:38px;height:38px;margin-bottom:10px}.tool small{min-height:34px}
+.file-dropzone{position:relative;width:100%;min-height:344px;border:1px dashed #c8d3e1;border-radius:15px;background:#fbfcfe;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px 18px;margin:10px 0 16px;transition:border-color .18s,background .18s,box-shadow .18s;cursor:pointer}.file-dropzone:hover,.file-dropzone.is-dragover{border-color:#2563eb;background:#f4f8ff;box-shadow:0 0 0 3px #2563eb12}.file-dropzone .upload-icon{width:78px;height:78px;border-radius:20px;background:#e6f0ff;color:#2563eb;display:grid;place-items:center;margin-bottom:20px}.file-dropzone .upload-icon svg{width:38px;height:38px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}.file-dropzone .drop-title{font-size:20px;font-weight:800;color:#1e293b;line-height:1.4}.file-dropzone .drop-title em{font-style:normal;color:#2563eb}.file-dropzone .drop-subtitle{font-size:15px;color:#718096;margin-top:8px}.file-dropzone .select-files{margin-top:20px!important;background:#2563eb;color:#fff;border:0;border-radius:12px;padding:13px 24px;font-size:15px;font-weight:750;cursor:pointer;display:inline-flex;align-items:center;gap:9px}.file-dropzone .select-files:hover{background:#1d4ed8}.file-dropzone .selected-files{margin-top:13px;max-width:100%;font-size:12px;color:#475569;line-height:1.55;overflow-wrap:anywhere}.file-dropzone .selected-files:empty{display:none}.file-dropzone input[type=file]{position:absolute!important;width:1px!important;height:1px!important;opacity:0!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;pointer-events:none!important;padding:0!important;border:0!important}
+.pdf-preview-grid{display:flex!important;flex-direction:row!important;align-items:flex-start;gap:12px;overflow-x:auto!important;overflow-y:hidden!important;max-height:none!important;padding:6px 2px 12px;scroll-snap-type:x proximity}.pdf-preview-grid>.page-card{flex:0 0 142px;width:142px;scroll-snap-align:start}.pdf-file-group{min-width:100%}.pdf-file-group .pdf-preview-grid{display:flex!important}
+@media(min-width:1500px){.side-ad{display:flex}}
+@media(max-width:1499px){.side-ad{display:none}}
+@media(max-width:900px){.header-ad{display:none}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:650px){.nav{flex-wrap:wrap;padding-top:8px;padding-bottom:8px}.brand-mark{width:36px;height:36px}.brand{font-size:19px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.tool{min-height:145px;padding:13px}.file-dropzone{min-height:270px;padding:22px 12px}.file-dropzone .upload-icon{width:64px;height:64px}.file-dropzone .drop-title{font-size:17px}.file-dropzone .drop-subtitle{font-size:13px}.home-ad{padding:0 12px}}
+@media(max-width:390px){.grid{grid-template-columns:1fr}}
+
 </style><style>
 /* Per-tool learning content, matching the reference tool-page layout */
 .tool-content{max-width:980px;margin:0 auto 36px;gap:20px}
@@ -61,7 +80,7 @@ body.tool-mode main{padding-top:0}.tool-mode .panel{display:block!important;marg
 .related-tool strong{font-size:12px;line-height:1.35}
 .related-tool small{font-size:11px;line-height:1.4;color:#64748b}
 .related-tool span:last-child{font-size:11px;color:#2563eb;font-weight:750;margin-top:auto}
-body.tool-mode .tool-ad#toolAdTop{display:none!important}
+body.tool-mode .tool-ad#toolAdTop{display:block!important}
 body.tool-mode .tool-ad#toolAdBottom{display:block!important}
 body.tool-mode .tool-content{display:block}
 @media(max-width:700px){.tool-info-card{padding:18px}.related-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.benefit-grid{grid-template-columns:1fr}}
@@ -74,7 +93,8 @@ body.tool-mode .tool-content{display:block}
   "description": "Free online PDF, image, text, calculator and converter tools."
 }</script></head>
 <body>
-<header><div class="wrap nav"><a class="brand" href="/" aria-label="IMTLOVEPDF home">IMTLOVEPDF</a><nav style="display:flex;gap:16px;align-items:center;font-size:14px"><a href="#tools">All tools</a><a href="#guides">Guides</a><a href="/about.html">About</a><a href="/contact.html">Contact</a></nav></div><div class="sticky-search-wrap" id="stickySearchBar"><div class="wrap"><div class="search sticky-search"><input id="stickySearch" type="search" aria-label="Search tools" placeholder="Search tools — word counter, QR code, calculator..."><button id="stickySearchBtn" type="button">Search</button></div></div></div></header>
+<header><div class="wrap nav"><a class="brand" href="/" aria-label="IMTLOVEPDF home"><span class="brand-mark">✧</span><span class="brand-name">IMTLOVEPDF</span></a><nav style="display:flex;gap:16px;align-items:center;font-size:14px"><a href="#tools">All tools</a><a href="#guides">Guides</a><a href="/about.html">About</a><a href="/contact.html">Contact</a></nav><div class="header-actions"><div class="header-search"><span>⌕</span><input id="navSearch" type="search" placeholder="Search tools..." aria-label="Search tools"></div><a class="explore-tools" href="/#tools">▦ Explore Tools</a></div><div class="header-ad" aria-label="Advertisement">ADVERTISEMENT</div></div><div class="sticky-search-wrap" id="stickySearchBar"><div class="wrap"><div class="search sticky-search"><input id="stickySearch" type="search" aria-label="Search tools" placeholder="Search tools — word counter, QR code, calculator..."><button id="stickySearchBtn" type="button">Search</button></div></div></div></header>
+<aside class="side-ad side-ad-left" aria-label="Advertisement"><span>ADVERTISEMENT</span></aside><aside class="side-ad side-ad-right" aria-label="Advertisement"><span>ADVERTISEMENT</span></aside>
 <section class="hero"><div class="wrap"><div class="eyebrow">Free tools for everyday tasks</div><h1>Free Online PDF, Word, Excel &amp; PowerPoint Converters</h1><p>Convert Word, Excel and PowerPoint files to PDF, convert PDF files to Office formats, manage PDFs and use everyday tools directly in your browser. No account required.</p><div class="search"><input id="search" type="search" placeholder="Search tools — word counter, QR code, calculator..."><button id="searchBtn">Search</button></div><div class="hint">No account needed · Browser-based tools · Mobile friendly</div></div></section>
 <div class="home-ad"><div class="ad-slot" aria-label="Advertisement">ADVERTISEMENT</div></div>
 <main class="wrap" id="tools"><div class="heading"><h2>Explore all tools</h2><p>Select a tool to get started.</p></div><div class="filters" id="filters"></div><div class="grid" id="grid"></div>
@@ -729,6 +749,51 @@ if (requestedTool && tools.some(tool => tool[0] === requestedTool)) {
   });
 
 })();
+
+/* Apply the same branded drag-and-drop file selector to every tool that accepts files. */
+(function(){
+  const uploadIcon='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V3m0 0L7 8m5-5 5 5"/><path d="M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg>';
+  function enhanceFileInputs(root){
+    if(!root)return;
+    root.querySelectorAll('input[type="file"]:not([data-drop-enhanced])').forEach(function(input){
+      if(input.closest('.file-dropzone'))return;
+      input.dataset.dropEnhanced='1';
+      const zone=document.createElement('div');zone.className='file-dropzone';zone.tabIndex=0;zone.setAttribute('role','button');zone.setAttribute('aria-label','Choose or drop files');
+      const accept=(input.getAttribute('accept')||'').toLowerCase();
+      let kind='files',noun='files';
+      if(accept.includes('image')){kind='images';noun='JPG or PNG images';}
+      else if(accept.includes('pdf')||accept.includes('.pdf')){kind='pdf';noun='PDF files';}
+      else if(accept.includes('word')||accept.includes('.docx')){kind='word';noun='Word documents';}
+      else if(accept.includes('sheet')||accept.includes('.xlsx')||accept.includes('.xls')){kind='excel';noun='Excel files';}
+      else if(accept.includes('presentation')||accept.includes('.pptx')){kind='slides';noun='PowerPoint files';}
+      else if(accept.includes('image/')){kind='images';noun='images';}
+      const title=kind==='images'?'Drop JPG or PNG images here, or <em>browse</em>':'Drop '+noun+' here, or <em>browse</em>';
+      const subtitle=kind==='images'?'Combine multiple photos into a single professional PDF document':'Select files from your device to get started';
+      const buttonLabel=kind==='images'?'Select Images':'Select Files';
+      const icon=document.createElement('div');icon.className='upload-icon';icon.innerHTML=uploadIcon;
+      const heading=document.createElement('div');heading.className='drop-title';heading.innerHTML=title;
+      const sub=document.createElement('div');sub.className='drop-subtitle';sub.textContent=subtitle;
+      const button=document.createElement('button');button.type='button';button.className='select-files';button.innerHTML=uploadIcon+'<span>'+buttonLabel+'</span>';
+      const names=document.createElement('div');names.className='selected-files';names.setAttribute('aria-live','polite');
+      zone.append(icon,heading,sub,button,names);input.parentNode.insertBefore(zone,input);zone.appendChild(input);
+      function showNames(){const files=Array.from(input.files||[]);names.textContent=files.length?files.map(f=>f.name).join(' · '):'';}
+      function choose(){input.click();}
+      button.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();choose();});
+      heading.addEventListener('click',choose);zone.addEventListener('click',function(e){if(e.target===zone||e.target===icon||e.target===sub)choose();});
+      zone.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();choose();}});
+      ['dragenter','dragover'].forEach(type=>zone.addEventListener(type,function(e){e.preventDefault();e.stopPropagation();zone.classList.add('is-dragover');}));
+      ['dragleave','drop'].forEach(type=>zone.addEventListener(type,function(e){e.preventDefault();e.stopPropagation();zone.classList.remove('is-dragover');}));
+      zone.addEventListener('drop',function(e){const dropped=e.dataTransfer&&e.dataTransfer.files;if(!dropped||!dropped.length)return;const transfer=new DataTransfer();Array.from(dropped).forEach(f=>transfer.items.add(f));input.files=transfer.files;input.dispatchEvent(new Event('change',{bubbles:true}));showNames();});
+      input.addEventListener('change',showNames);showNames();
+    });
+  }
+  const ui=document.getElementById('ui');if(!ui)return;
+  const observer=new MutationObserver(()=>enhanceFileInputs(ui));observer.observe(ui,{childList:true,subtree:true});enhanceFileInputs(ui);
+})();
+
+
+(function(){const navSearch=document.getElementById('navSearch');if(!navSearch)return;function run(){const target=document.getElementById('search');if(target){target.value=navSearch.value;target.dispatchEvent(new Event('input',{bubbles:true}));const button=document.getElementById('searchBtn');if(button)button.click();else target.scrollIntoView({behavior:'smooth',block:'center'});}}navSearch.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();run();}});})();
+
 </script>
 
 </body>
