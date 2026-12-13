@@ -1,0 +1,25 @@
+IMT❤️PDF — SEO update notes
+
+This package contains the full website source with SEO improvements.
+
+Included changes:
+- Added 17 dedicated, indexable landing pages for the text, calculator, converter, developer, security, QR and image tools.
+- Added the new tool pages to the XML sitemap.
+- Added crawlable homepage links to the new landing pages.
+- Updated the homepage tool-view canonical URLs so each interactive tool view points to its matching static SEO landing page.
+- Improved the six short Office-converter landing pages with additional, accurate guidance and limitations.
+- Standardized the website brand text to IMT❤️PDF across HTML pages.
+- Added canonical and social metadata to the About, Contact, Privacy and Terms pages.
+- Added Organization structured data to the homepage and WebPage/Breadcrumb structured data to the new landing pages.
+
+Validation performed:
+- All 33 interactive tool IDs have a matching landing page and canonical mapping.
+- All 38 HTML pages have a title, meta description, canonical URL and H1.
+- Sitemap XML and JSON-LD blocks parse successfully.
+- Internal links in the HTML pages resolve to files or valid homepage/tool routes.
+- JavaScript syntax checks passed.
+
+Important:
+- These are source-code checks, not a live deployment test.
+- Search engines decide when and how pages are crawled and indexed.
+- SEO changes cannot guarantee Google rankings or AdSense approval.
