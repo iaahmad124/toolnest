@@ -903,4 +903,17 @@ if (requestedTool && tools.some(tool => tool[0] === requestedTool)) {
 
 </body>
 </html>
-<style>.ad-slot,.header-ad,.side-ad{color:transparent}.ad-slot{min-height:90px;background:transparent}.header-ad{background:transparent}.side-ad{background:transparent}@media(max-width:1499px){.side-ad{display:none!important}}@media(min-width:1500px){.side-ad{display:block!important}}.merge-pages-row .page-card{white-space:normal}</style>
+<style>.ad-slot,.header-ad,.side-ad{color:transparent}.ad-slot{min-height:90px;background:transparent}.header-ad{background:transparent}.side-ad{background:transparent}@media(max-width:1499px){.side-ad{display:none!important}}@media(min-width:1500px){.side-ad{display:block!important}}.merge-pages-row .page-card{white-space:normal}/* Sticky full-site header: keep the complete header visible while scrolling */
+header {
+  position: -webkit-sticky !important;
+  position: sticky !important;
+  top: 0 !important;
+  left: 0;
+  width: 100%;
+  z-index: 99999 !important;
+  background: rgba(255, 255, 255, 0.98);
+  border-bottom: 1px solid var(--line);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+</style>
