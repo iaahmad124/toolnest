@@ -1,0 +1,9 @@
+{
+  "$schema": "https://schema.npmjs.org/wrangler/config-schema.json",
+  "name": "toolnest",
+  "compatibility_date": "2026-12-15",
+  "assets": {
+    "directory": "./",
+    "html_handling": "none"
+  }
+}
