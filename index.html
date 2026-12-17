@@ -172,13 +172,13 @@ body.tool-mode .tool-content{display:block}
   <div class="wrap nav">
     <a class="brand brand-wordmark" href="/" aria-label="IMT heart PDF home"><span>IMT</span><span class="brand-heart" aria-hidden="true">❤️</span><span>PDF</span></a>
     <nav class="quick-links" aria-label="Quick tool shortcuts">
-      <a href="/?tool=pdf">Merge PDF</a>
-      <a href="/?tool=rotate">Rotate PDF</a>
-      <a href="/?tool=split">Split PDF</a>
-      <a href="/?tool=deletepages">Delete PDF</a>
-      <a href="/?tool=pdfcompress">Compress PDF</a>
-      <a href="/?tool=age">Age Calculator</a>
-      <a href="/?tool=whatsapp">WhatsApp QR Code</a>
+      <a href="/merge-pdf.html">Merge PDF</a>
+      <a href="/rotate-pdf.html">Rotate PDF</a>
+      <a href="/split-pdf.html">Split PDF</a>
+      <a href="/delete-pdf-pages.html">Delete PDF</a>
+      <a href="/compress-pdf.html">Compress PDF</a>
+      <a href="/age-calculator.html">Age Calculator</a>
+      <a href="/whatsapp-qr-code-generator.html">WhatsApp QR Code</a>
     </nav>
     <a class="explore-tools" href="/#tools">▦ Explore Tools</a>
   </div>
@@ -414,7 +414,7 @@ function renderToolContent(id,t){
  $('whyBenefits').innerHTML=benefits.map(x=>'<div class="benefit-item"><strong>'+x[0]+'</strong>'+x[1]+'</div>').join('');
  $('toolFaqs').innerHTML=faqs.map(x=>'<details class="faq-item"><summary>'+x[0]+'</summary><div class="faq-answer">'+x[1]+'</div></details>').join('');
  const related=(relatedMap[id]||tools.filter(x=>x[0]!==id).slice(0,4).map(x=>x[0])).map(key=>tools.find(x=>x[0]===key)).filter(Boolean);
- $('relatedTools').innerHTML=related.map(x=>'<a class="related-tool" href="/?tool='+encodeURIComponent(x[0])+'" data-related="'+x[0]+'"><span class="ico">'+x[3]+'</span><strong>'+x[1]+'</strong><small>'+x[4]+'</small><span>Open Tool →</span></a>').join('');
+ $('relatedTools').innerHTML=related.map(x=>'<a class="related-tool" href="/'+(toolLandingPaths[x[0]]||'')+'" data-related="'+x[0]+'"><span class="ico">'+x[3]+'</span><strong>'+x[1]+'</strong><small>'+x[4]+'</small><span>Open Tool →</span></a>').join('');
 }
 
 const toolLandingPaths={"word":"word-counter.html","case":"text-case-converter.html","spaces":"remove-extra-spaces.html","reverse":"text-reverser.html","age":"age-calculator.html","percent":"percentage-calculator.html","discount":"discount-calculator.html","bmi":"bmi-calculator.html","length":"length-converter.html","temp":"temperature-converter.html","json":"json-formatter.html","url":"url-encoder-decoder.html","password":"password-generator.html","qr":"qr-code-generator.html","whatsapp":"whatsapp-qr-code-generator.html","resize":"image-resizer.html","compress":"image-compressor.html","pdf":"merge-pdf.html","split":"split-pdf.html","pdfcompress":"compress-pdf.html","rotate":"rotate-pdf.html","deletepages":"delete-pdf-pages.html","extract":"extract-pdf-pages.html","imagetopdf":"images-to-pdf.html","pdftoimages":"pdf-to-images.html","pagenumbers":"add-page-numbers.html","pdftext":"pdf-to-text.html","wordtopdf":"word-to-pdf.html","pdftoword":"pdf-to-word.html","exceltopdf":"excel-to-pdf.html","pdftoexcel":"pdf-to-excel.html","powerpointtopdf":"powerpoint-to-pdf.html","pdftopowerpoint":"pdf-to-powerpoint.html"};
@@ -632,7 +632,7 @@ render();
 function renderFeaturedSections(){
  const popularIds=['compress','resize','word','percent','qr','password','case','whatsapp'];
  const moreIds=['pdf','split','pdftoword','wordtopdf','pdfcompress','pdftoexcel'];
- const makeCard=(id,index)=>{const t=tools.find(x=>x[0]===id);if(!t)return '';return `<a class="featured-tool" href="/?tool=${encodeURIComponent(id)}" data-related="${id}"><span class="featured-top"><span class="ico">${t[3]}</span>${index<3?'<span class="featured-tag">★ Popular</span>':''}</span><strong>${t[1]}</strong><small>${t[4]}</small><span class="featured-open">Open Tool <span aria-hidden="true">→</span></span></a>`;};
+ const makeCard=(id,index)=>{const t=tools.find(x=>x[0]===id);if(!t)return '';return `<a class="featured-tool" href="/${toolLandingPaths[id]||''}" data-related="${id}"><span class="featured-top"><span class="ico">${t[3]}</span>${index<3?'<span class="featured-tag">★ Popular</span>':''}</span><strong>${t[1]}</strong><small>${t[4]}</small><span class="featured-open">Open Tool <span aria-hidden="true">→</span></span></a>`;};
  const popular=document.getElementById('popularTools'),more=document.getElementById('moreUsefulTools');
  if(popular)popular.innerHTML=popularIds.map(makeCard).join('');
  if(more)more.innerHTML=moreIds.map(makeCard).join('');
